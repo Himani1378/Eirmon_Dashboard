@@ -41,65 +41,61 @@ include ('connection.php');
     <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet" />
     <style>
-    span.badge.badge-success.rounded-pill.d-inline {
-        background-color: #9e86ba;
-    }
+        span.badge.badge-success.rounded-pill.d-inline {
+            background-color: #9e86ba;
+        }
 
-    .archive {
-        background-color: #19aeff;
-        color: white;
-    }
+        .archive {
+            background-color: #19aeff;
+            color: white;
+        }
 
-    button.tooltip-btn {
-        background-color: #19aeff;
-        border: none;
-        padding: 10px;
-        border-radius: 5px;
-        color: #fff;
-        font-weight: 600;
-        letter-spacing: 0.6px;
-    }
+        button.tooltip-btn {
+            background-color: #19aeff;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+        }
 
-    button.tooltip-btn a {
-        color: #fff;
-    }
+        button.tooltip-btn a {
+            color: #fff;
+        }
 
 
 
-    button.staff_details_data_table_id.btn {
-        box-shadow: none;
-    }
+        button.staff_details_data_table_id.btn {
+            box-shadow: none;
+        }
 
-    button.staff_details_data_table_id.btn:hover {
-        box-shadow: none;
-        border-color: #19aeff !important;
-        ;
-    }
+        button.staff_details_data_table_id.btn:hover {
+            box-shadow: none;
+            border-color: #19aeff !important;
+            ;
+        }
 
-    button.staff_details_data_table_id.btn a {
-        color: #19aeff !important;
-        font-weight: 500;
-        font-size: 20px;
-        margin-bottom: 5px;
-    }
+        button.staff_details_data_table_id.btn a {
+            color: #19aeff !important;
+            font-weight: 500;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
 
-    th,
-    td {
-        white-space: nowrap;
-    }
+        th,
+        td {
+            white-space: nowrap;
+        }
 
-    div.dataTables_wrapper {
-        width: 800px;
-        margin: 0 auto;
-    }
+        div.dataTables_wrapper {
+            width: 800px;
+            margin: 0 auto;
+        }
 
-    th input {
-        width: 90%;
-    }
-
-    .lead-table .dt-layout-row .dt-search {
-        display: none;
-    }
+        th input {
+            width: 90%;
+        }
     </style>
 
 </head>
@@ -120,19 +116,21 @@ include ('connection.php');
 
     <!--==================Sidebar Import End=======================-->
 
+     <!--==================Header-topbar Import Start=======================-->
+
+     <?php
+
+include ('header-topbar.php')
+
+
+    ?>
+<!--==================Header-topbar Import End=======================-->
+
 
 
     <main id="main" class="main">
 
-        <!--==================Header-topbar Import Start=======================-->
-
-        <?php
-
-        include ('header-topbar.php')
-
-
-            ?>
-        <!--==================Header-topbar Import End=======================-->
+       
 
         <div class="pagetitle">
             <h1>View Staff Member</h1>
@@ -209,45 +207,41 @@ include ('connection.php');
 
 
 
-                                        <tr>
-                                            <td>
-                                                <h3><button type="button" class="staff_details_data_table_id btn"
-                                                        data-staff_details_data_table_id="<?php echo $row['staff_details_login_id']; ?>"
-                                                        data-mdb-ripple-init data-mdb-modal-init
-                                                        data-mdb-target="#view_staff_details_modal">
-                                                        <a> <?php echo $row['staff_details_first_name']; ?>
-                                                        </a></button>
-                                                </h3>
-                                            </td>
-                                            <td><?php echo $row['staff_details_last_name']; ?></td>
-                                            <td><?php echo $row['staff_details_phone_no']; ?></td>
-                                            <td><?php echo $row['s_name'] . "," . $row['countryName']; ?></td>
-                                            <td><span
-                                                    class="badge badge-success rounded-pill d-inline"><?php echo $staff_details_status; ?></span>
-                                            </td>
-                                            <td>
-                                                <div class="action-eye">
+                                                <tr>
+                                                    <td>
+                                                        <h3><button type="button" class="staff_details_data_table_id btn"
+                                                                data-staff_details_data_table_id="<?php echo $row['staff_details_login_id']; ?>"
+                                                                data-mdb-ripple-init data-mdb-modal-init
+                                                                data-mdb-target="#view_staff_details_modal">
+                                                                <a> <?php echo $row['staff_details_first_name']; ?>
+                                                                </a></button>
+                                                        </h3>
+                                                    </td>
+                                                    <td><?php echo $row['staff_details_last_name']; ?></td>
+                                                    <td><?php echo $row['staff_details_phone_no']; ?></td>
+                                                    <td><?php echo $row['s_name'] . "," . $row['countryName']; ?></td>
+                                                    <td><span
+                                                            class="badge badge-success rounded-pill d-inline"><?php echo $staff_details_status; ?></span>
+                                                    </td>
+                                                    <td>
+                                                        <div class="action-eye">
 
-                                                    <button type="button" class="staff_details_data_table_id_update btn"
-                                                        data-staff_details_data_table_id_update="<?php echo $row['staff_details_login_id']; ?>"
-                                                        data-mdb-ripple-init data-mdb-modal-init
-                                                        data-mdb-target="#update_view_staff_details_modal"
-                                                        data-mdb-ripple-init data-mdb-tooltip-init
-                                                        data-mdb-placement="top" title="Edit">
-                                                        <i class="uil uil-pen"></i>
-                                                    </button>
+                                                            <button type="button" class="staff_details_data_table_id_update btn"
+                                                                data-staff_details_data_table_id_update="<?php echo $row['staff_details_login_id']; ?>"
+                                                                data-mdb-ripple-init data-mdb-modal-init
+                                                                data-mdb-target="#update_view_staff_details_modal">
+                                                                <i class="uil uil-pen"></i>
+                                                            </button>
 
 
-                                                    <i class="staff_details_data_table_id_disable uil uil-user-times"
-                                                        data-staff_details_data_table_id_disable="<?php echo $row['staff_details_login_id']; ?>"
-                                                        data-mdb-ripple-init data-mdb-tooltip-init
-                                                        data-mdb-placement="top" title="Archive"></i>
+                                                            <i class="staff_details_data_table_id_disable uil uil-user-times"
+                                                                data-staff_details_data_table_id_disable="<?php echo $row['staff_details_login_id']; ?>"></i>
 
-                                                </div>
-                                            </td>
-                                        </tr>
+                                                        </div>
+                                                    </td>
+                                                </tr>
 
-                                        <?php
+                                                <?php
                                                 }
                                             }
                                         ?>
@@ -282,35 +276,33 @@ include ('connection.php');
                                                 ?>
 
 
-                                        <tr>
-                                            <td><?php echo $row['staff_details_first_name']; ?></td>
-                                            <td><?php echo $row['staff_details_last_name']; ?></td>
-                                            <td><?php echo $row['staff_details_phone_no']; ?></td>
-                                            <td><?php echo $row['s_name'] . "," . $row['countryName']; ?></td>
-                                            <td><span
-                                                    class="badge badge-success rounded-pill d-inline"><?php echo $staff_details_status; ?></span>
-                                            </td>
-                                            <td>
-                                                <div class="action-eye">
+                                                <tr>
+                                                    <td><?php echo $row['staff_details_first_name']; ?></td>
+                                                    <td><?php echo $row['staff_details_last_name']; ?></td>
+                                                    <td><?php echo $row['staff_details_phone_no']; ?></td>
+                                                    <td><?php echo $row['s_name'] . "," . $row['countryName']; ?></td>
+                                                    <td><span
+                                                            class="badge badge-success rounded-pill d-inline"><?php echo $staff_details_status; ?></span>
+                                                    </td>
+                                                    <td>
+                                                        <div class="action-eye">
 
-                                                    <button type="button" class="staff_details_data_table_id_update btn"
-                                                        data-staff_details_data_table_id_update="<?php echo $row['staff_details_login_id']; ?>"
-                                                        data-mdb-ripple-init data-mdb-modal-init
-                                                        data-mdb-target="#update_view_staff_details_modal"
-                                                        data-mdb-ripple-init data-mdb-tooltip-init
-                                                        data-mdb-placement="top" title="Edit">
-                                                        <i class="uil uil-pen"></i>
-                                                    </button>
+                                                            <button type="button" class="staff_details_data_table_id_update btn"
+                                                                data-staff_details_data_table_id_update="<?php echo $row['staff_details_login_id']; ?>"
+                                                                data-mdb-ripple-init data-mdb-modal-init
+                                                                data-mdb-target="#update_view_staff_details_modal">
+                                                                <i class="uil uil-pen"></i>
+                                                            </button>
 
 
-                                                    <i class="staff_details_data_table_id_disable uil uil-user-check"
-                                                        data-staff_details_data_table_id_disable="<?php echo $row['staff_details_login_id']; ?>"></i>
+                                                            <i class="staff_details_data_table_id_disable uil uil-user-check"
+                                                                data-staff_details_data_table_id_disable="<?php echo $row['staff_details_login_id']; ?>"></i>
 
-                                                </div>
-                                            </td>
-                                        </tr>
+                                                        </div>
+                                                    </td>
+                                                </tr>
 
-                                        <?php
+                                                <?php
                                                 }
                                             }
                                         ?>
@@ -424,8 +416,8 @@ include ('connection.php');
 
     <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
-    </script>
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
     <!-- MDB -->
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.1.0/mdb.umd.min.js">
     </script>
@@ -435,47 +427,47 @@ include ('connection.php');
     <script src="https://cdn.datatables.net/fixedcolumns/5.0.1/js/dataTables.fixedColumns.js"></script>
 
     <script>
-    $(document).ready(function() {
-        // Setup - add a text input to each footer cell
-        $('#example tfoot th').each(function(i) {
-            var title = $('#example thead th')
-                .eq($(this).index())
-                .text();
-            $(this).html(
-                '<input type="text" placeholder="' + title + '" data-index="' + i + '" />'
-            );
-        });
+        $(document).ready(function () {
+            // Setup - add a text input to each footer cell
+            $('#example tfoot th').each(function (i) {
+                var title = $('#example thead th')
+                    .eq($(this).index())
+                    .text();
+                $(this).html(
+                    '<input type="text" placeholder="' + title + '" data-index="' + i + '" />'
+                );
+            });
 
-        // DataTable
-        var table = $('#example').DataTable({
-            scrollY: '300px',
-            scrollX: true,
-            scrollCollapse: true,
-            paging: false,
-            fixedColumns: true
-        });
+            // DataTable
+            var table = $('#example').DataTable({
+                scrollY: '300px',
+                scrollX: true,
+                scrollCollapse: true,
+                paging: false,
+                fixedColumns: true
+            });
 
-        // Filter event handler
-        $(table.table().container()).on('keyup', 'tfoot input', function() {
-            table
-                .column($(this).data('index'))
-                .search(this.value)
-                .draw();
+            // Filter event handler
+            $(table.table().container()).on('keyup', 'tfoot input', function () {
+                table
+                    .column($(this).data('index'))
+                    .search(this.value)
+                    .draw();
+            });
         });
-    });
     </script>
     <script>
-    // Initialization for ES Users
-    import {
-        Modal,
-        Ripple,
-        initMDB
-    } from "mdb-ui-kit";
+        // Initialization for ES Users
+        import {
+            Modal,
+            Ripple,
+            initMDB
+        } from "mdb-ui-kit";
 
-    initMDB({
-        Modal,
-        Ripple
-    });
+        initMDB({
+            Modal,
+            Ripple
+        });
     </script>
 
 </body>

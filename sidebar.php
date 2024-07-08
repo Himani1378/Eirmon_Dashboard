@@ -63,7 +63,7 @@
 
         <li class="nav-item">
             <a class="nav-link collapsed" data-bs-target="#team" data-bs-toggle="collapse" href="#">
-                <span class="icon"> <img src="images/icons/Teams.png" alt="" /></span>
+                <span class="icon">  <img src="images/icons/Teams.png" alt="" /></span>
                 <span>Team</span><i class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="team" class="nav-content collapse" data-bs-parent="#sidebar-nav">
@@ -74,7 +74,7 @@
                     </a>
                 </li>
 
-
+               
             </ul>
         </li>
 
@@ -142,7 +142,7 @@
 
         <li class="nav-item">
             <a class="nav-link collapsed" data-bs-target="#account" data-bs-toggle="collapse" href="#">
-                <span class="icon"> <img src="images/icons/Accounts.png" alt="" /></span></span>
+                <span class="icon">   <img src="images/icons/Accounts.png" alt="" /></span></span>
                 <span>Account</span><i class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="account" class="nav-content collapse" data-bs-parent="#sidebar-nav">

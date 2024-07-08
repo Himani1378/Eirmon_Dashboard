@@ -43,7 +43,13 @@ include ("connection.php");
     .btn-class {
         display: flex;
         justify-content: space-between;
-        margin-bottom: 17px;
+        margin-bottom: 0px;
+        align-items: center;
+
+    }
+    .btn-class h2 {
+        margin-bottom: 0px;
+        
     }
 
     button.archive-btn {
@@ -112,20 +118,19 @@ include ("connection.php");
     }
     </style>
 </head>
+ 
 
 <body>
     <!--==================Sidebar Import Start=======================-->
 
 
-    <?php
-
-  include ('sidebar.php')
+    <?php include "sidebar.php"; ?>
 
 
-    ?>
+    <!--==================Header-topbar Import Start=======================-->
 
-
-
+    <?php include "header-topbar.php"; ?>
+    <!--==================Header-topbar Import End=======================-->
 
     <!--==================Sidebar Import End=======================-->
 
@@ -133,15 +138,7 @@ include ("connection.php");
 
     <main id="main" class="main">
 
-        <!--==================Header-topbar Import Start=======================-->
-
-        <?php
-
-    include ('header-topbar.php')
-
-
-      ?>
-        <!--==================Header-topbar Import End=======================-->
+       
 
         <div class="pagetitle">
             <h1>View Leads</h1>

@@ -127,19 +127,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['savebtn']))
 
     <!--==================Sidebar Import End=======================-->
 
+    <!--==================Header-topbar Import Start=======================-->
+
+    <?php
+
+include ('header-topbar.php')
+
+
+    ?>
+<!--==================Header-topbar Import End=======================-->
+
 
 
     <main id="main" class="main">
 
-        <!--==================Header-topbar Import Start=======================-->
-
-        <?php
-
-        include ('header-topbar.php')
-
-
-            ?>
-        <!--==================Header-topbar Import End=======================-->
+        
 
         <div class="pagetitle">
             <div class="row align-items-center">

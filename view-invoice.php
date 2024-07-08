@@ -97,19 +97,21 @@ include ("connection.php");
 
     <!--==================Sidebar Import End=======================-->
 
+     <!--==================Header-topbar Import Start=======================-->
+
+     <?php
+
+include ('header-topbar.php')
+
+
+    ?>
+<!--==================Header-topbar Import End=======================-->
+
 
 
     <main id="main" class="main">
 
-        <!--==================Header-topbar Import Start=======================-->
-
-        <?php
-
-        include ('header-topbar.php')
-
-
-            ?>
-        <!--==================Header-topbar Import End=======================-->
+       
 
         <div class="pagetitle">
             <h1>View Invoice</h1>
@@ -239,23 +241,22 @@ include ("connection.php");
 
 
 
-        <div class="modal fade modal-lg" id="view_invoice_details_modal" tabindex="-1"
-            aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLabel">Invoice Details</h5>
-                        <button type="button" class="btn-close" data-mdb-ripple-init data-mdb-dismiss="modal"
-                            aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body" id="invoice_details_modal_id">
-                        <!-- using ajax-data.php -->
-                    </div>
-
+        <div class="modal fade modal-lg" id="view_invoice_details_modal" tabindex="-1" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Invoice Details</h5>
+                    <button type="button" class="btn-close" data-mdb-ripple-init data-mdb-dismiss="modal"
+                        aria-label="Close"></button>
                 </div>
+                <div class="modal-body" id="invoice_details_modal_id">
+                    <!-- using ajax-data.php -->
+                </div>
+
             </div>
         </div>
-
+    </div>
 
 
 
@@ -303,6 +304,8 @@ include ("connection.php");
         integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
     <script src="https://cdn.datatables.net/fixedcolumns/5.0.1/js/dataTables.fixedColumns.js"></script>
+    <!-- <script src="css/main.js"></script> -->
+    <script src="css/ajax_function.js"></script>
 
     <script>
         $(document).ready(function () {
@@ -335,17 +338,22 @@ include ("connection.php");
         });
     </script>
     <script>
-        // Initialization for ES Users
-        import {
-            Modal,
-            Ripple,
-            initMDB
-        } from "mdb-ui-kit";
+    $(document).ready(function() {
+        $('#example').DataTable();
+    });
+    </script>
 
-        initMDB({
-            Modal,
-            Ripple
-        });
+    <script>
+    import {
+        Modal,
+        Ripple,
+        initMDB
+    } from "mdb-ui-kit";
+
+    initMDB({
+        Modal,
+        Ripple
+    });
     </script>
 
 </body>

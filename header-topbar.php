@@ -25,78 +25,61 @@
             </li> -->
             <!-- End Search Icon-->
 
-            <li class="nav-item dropdown">
-                <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown" aria-expanded=" false">
-                    <i class="bi bi-bell"></i>
-                    <span class="badge bg-primary badge-number">4</span> </a>
+            <?php
+include("connection.php");
 
-                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow notifications">
-                    <li class="dropdown-header">
-                        You have 4 new notifications
-                        <a href="notification.php"><span class="badge rounded-pill bg-primary p-2 ms-2">View
-                                all</span></a>
-                    </li>
-                    <li>
-                        <hr class="dropdown-divider" />
-                    </li>
+$staff_login_id = $_SESSION["staff_login_id"];
 
-                    <li class="notification-item">
-                        <i class="bi bi-exclamation-circle text-warning"></i>
-                        <div>
-                            <h4>Lorem Ipsum</h4>
-                            <p>Quae dolorem earum veritatis oditseno</p>
-                            <p>30 min. ago</p>
-                        </div>
-                    </li>
+// Fetch unread notifications count
+$query_unread_count = "SELECT COUNT(*) as unread_count FROM notification_data_table WHERE FIND_IN_SET('$staff_login_id', staff_member_ids) AND is_read = FALSE";
+$result_unread_count = mysqli_query($conn, $query_unread_count);
+$unread_count = mysqli_fetch_assoc($result_unread_count)['unread_count'];
 
-                    <li>
-                        <hr class="dropdown-divider" />
-                    </li>
+// Fetch unread notifications details
+$query_unread_notifications = "SELECT * FROM notification_data_table WHERE FIND_IN_SET('$staff_login_id', staff_member_ids) AND is_read = FALSE ORDER BY created_at DESC LIMIT 4";
+$result_unread_notifications = mysqli_query($conn, $query_unread_notifications);
+$unread_notifications = [];
+while ($row = mysqli_fetch_assoc($result_unread_notifications)) {
+    $unread_notifications[] = $row;
+}
+?>
 
-                    <li class="notification-item">
-                        <i class="bi bi-x-circle text-danger"></i>
-                        <div>
-                            <h4>Atque rerum nesciunt</h4>
-                            <p>Quae dolorem earum veritatis oditseno</p>
-                            <p>1 hr. ago</p>
-                        </div>
-                    </li>
 
-                    <li>
-                        <hr class="dropdown-divider" />
-                    </li>
+<li class="nav-item dropdown">
+    <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-bell"></i>
+        <span class="badge bg-primary badge-number"><?php echo $unread_count; ?></span>
+    </a>
 
-                    <li class="notification-item">
-                        <i class="bi bi-check-circle text-success"></i>
-                        <div>
-                            <h4>Sit rerum fuga</h4>
-                            <p>Quae dolorem earum veritatis oditseno 1</p>
-                            <p>2 hrs. ago</p>
-                        </div>
-                    </li>
+    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow notifications">
+        <li class="dropdown-header">
+            You have <?php echo $unread_count; ?> new notifications
+            <a href="notification.php"><span class="badge rounded-pill bg-primary p-2 ms-2">View all</span></a>
+        </li>
+        <li>
+            <hr class="dropdown-divider" />
+        </li>
 
-                    <li>
-                        <hr class="dropdown-divider" />
-                    </li>
-
-                    <li class="notification-item">
-                        <i class="bi bi-info-circle text-primary"></i>
-                        <div>
-                            <h4>Dicta reprehenderit</h4>
-                            <p>Quae dolorem earum veritatis oditseno</p>
-                            <p>4 hrs. ago</p>
-                        </div>
-                    </li>
-
-                    <li>
-                        <hr class="dropdown-divider" />
-                    </li>
-                    <li class="dropdown-footer">
-                        <a href="notification.php">Show all notifications</a>
-                    </li>
-                </ul>
-                <!-- End Notification Dropdown Items -->
+        <?php foreach ($unread_notifications as $notification): ?>
+            <li class="notification-item">
+                <i class="bi bi-check-circle text-success"></i>
+                <div>
+                    <h4><?php echo htmlspecialchars($notification['notification_title']); ?></h4>
+                    <p><?php echo nl2br(htmlspecialchars($notification['notification_message'])); ?></p>
+                    <p><?php echo date("F j, Y, g:i a", strtotime($notification['created_at'])); ?></p>
+                </div>
             </li>
+            <li>
+                <hr class="dropdown-divider" />
+            </li>
+        <?php endforeach; ?>
+
+        <li class="dropdown-footer">
+            <a href="notification.php">Show all notifications</a>
+        </li>
+    </ul>
+    <!-- End Notification Dropdown Items -->
+</li>
             <!-- End Notification Nav -->
 
             <li class="nav-item dropdown">
@@ -182,54 +165,54 @@
                     {
                     $row = mysqli_fetch_assoc($result);
                     ?>
-                <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+                    <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
 
-                    <img src="images/<?php echo $_SESSION['staff_login_id'];
+                        <img src="images/<?php echo $_SESSION['staff_login_id'];
                         echo "/" . $row['sphoto']; ?>" class="rounded-circle" alt="" />
-                    <span class="d-none d-md-block dropdown-toggle ps-2">
-                        <?php echo $row['staff_details_first_name'] . ' ' . $row['staff_details_last_name']; ?>
-                    </span>
-                </a><!-- End Profile Iamge Icon -->
+                        <span class="d-none d-md-block dropdown-toggle ps-2">
+                            <?php echo $row['staff_details_first_name'] . ' ' . $row['staff_details_last_name']; ?>
+                        </span>
+                    </a><!-- End Profile Iamge Icon -->
 
-                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
-                    <li class="dropdown-header">
-                        <h6> <?php echo $row['staff_details_first_name'] . ' ' . $row['staff_details_last_name']; ?>
-                        </h6>
-                        <span></span>
-                    </li>
-                    <li>
-                        <hr class="dropdown-divider" />
-                    </li>
-                    <li>
-                        <a class="dropdown-item d-flex align-items-center" href="profile.php">
-                            <i class="bi bi-person"></i>
-                            <span>My Profile</span>
-                        </a>
-                    </li>
-                    <li>
-                        <hr class="dropdown-divider" />
-                    </li>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+                        <li class="dropdown-header">
+                            <h6> <?php echo $row['staff_details_first_name'] . ' ' . $row['staff_details_last_name']; ?>
+                            </h6>
+                            <span></span>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider" />
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="profile.php">
+                                <i class="bi bi-person"></i>
+                                <span>My Profile</span>
+                            </a>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider" />
+                        </li>
 
-                    <li>
-                        <a class="dropdown-item d-flex align-items-center" href="account-setting.php">
-                            <i class="uil uil-setting"></i>
-                            <span>Setting</span>
-                        </a>
-                    </li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="account-setting.php">
+                                <i class="uil uil-setting"></i>
+                                <span>Setting</span>
+                            </a>
+                        </li>
 
+                        
+                        <li>
+                            <hr class="dropdown-divider" />
+                        </li>
 
-                    <li>
-                        <hr class="dropdown-divider" />
-                    </li>
-
-                    <li>
-                        <a class="dropdown-item d-flex align-items-center" href="logout.php">
-                            <i class="bi bi-box-arrow-right"></i>
-                            <span>Logout</span>
-                        </a>
-                    </li>
-                </ul>
-                <?php
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="logout.php">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <?php
                     }
 
                 ?>

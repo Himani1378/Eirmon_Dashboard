@@ -1,6 +1,12 @@
 <?php
-include("connection.php");
- ?>
+session_start();
+if (!isset($_SESSION["staff_login_id"]))
+    {
+    header("Location: login.php");
+    }
+include ('connection.php');
+
+?>  
 
 <!DOCTYPE html>
 <html lang="en">
@@ -50,21 +56,22 @@ include("connection.php");
 
 
   <!--==================Sidebar Import End=======================-->
+  <!--==================Header-topbar Import Start=======================-->
+
+  <?php
+
+include('header-topbar.php')
+
+
+?>
+<!--==================Header-topbar Import End=======================-->
+
 
 
 
   <main id="main" class="main">
 
-    <!--==================Header-topbar Import Start=======================-->
-
-    <?php
-
-        include('header-topbar.php')
-
-
-        ?>
-    <!--==================Header-topbar Import End=======================-->
-
+    
     <div class="pagetitle">
       <h1>View Lead</h1>
       <nav>

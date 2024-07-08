@@ -47,12 +47,8 @@ include("connection.php");
 </head>
 
 <body>
-
-
-    <main id="main" class="main">
-
-        <!--==================Sidebar Import Start=======================-->
-        <?php
+     <!--==================Sidebar Import Start=======================-->
+     <?php
         include('sidebar.php')
         ?>
         <!--==================Sidebar Import End=======================-->
@@ -61,6 +57,11 @@ include("connection.php");
         include('header-topbar.php');
         ?>
 
+
+
+    <main id="main" class="main">
+
+       
 
 
         <div class="pagetitle">

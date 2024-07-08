@@ -75,12 +75,14 @@ if (isset($_GET["user_id"]) && isset($_GET['value']))
   include ('sidebar.php')
     ?>
     <!--==================Sidebar Import End=======================-->
-    <main id="main" class="main">
-        <!--==================Header-topbar Import Start=======================-->
-        <?php
+
+     <!--==================Header-topbar Import Start=======================-->
+     <?php
     include ('header-topbar.php')
       ?>
         <!--==================Header-topbar Import End=======================-->
+    <main id="main" class="main">
+       
         <div class="pagetitle">
             <h1>View Project</h1>
             <nav>

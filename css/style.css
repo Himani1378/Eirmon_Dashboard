@@ -1071,6 +1071,7 @@ section.profile-about-area .profile-about ul p {
     padding: 20px;
     position: relative;
     margin-top: 30px;
+    height: 322px;
 }
 
 .overview-area ul li {
@@ -1095,6 +1096,7 @@ section.profile-about-area .profile-about ul p {
     padding: 20px;
     position: relative;
     margin-top: 30px;
+    height: 322px;
 }
 
 .overview-area h2 {
@@ -1230,6 +1232,10 @@ section.profile-about-area .profile-about ul p {
 section.lead-project-table {
     position: relative;
     margin-bottom: 30px;
+    background-color: #fff;
+    padding: 30px 20px;
+    border-radius: 2px;
+    
 }
 
 h2.table-heading {
@@ -1830,6 +1836,22 @@ html:not([dir=rtl]) .avatar-group .avatar {
 
 .avatar-group .avatar:nth-child(1) {
     z-index: 8;
+}
+
+.avatar .avatar-initial {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background-color: #8a8d93;
+    font-size: 1.125rem;
+    font-weight: 500;
 }
 
 .team-box-role a.text-muted i {
@@ -3145,11 +3167,11 @@ span.input-group-text {
 
 
 .activity-timeline-area ul.main-activity {
-    height: 250px;
+    height: 529px;
     scrollbar-width: thin;
     scrollbar-color: #19aeff transparent;
     overflow-y: scroll;
-    margin-bottom: 20px;
+   
 }
 
 .users-project-body .btn-area li {
@@ -3166,9 +3188,7 @@ span.input-group-text {
     height: 400px;
 }
 
-.team-area.box-height-area .team-body {
-    height: 310px;
-}
+
 
 
 button.print_invoice_button.btn {

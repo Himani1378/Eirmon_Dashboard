@@ -52,14 +52,9 @@ if (!isset($_SESSION["staff_login_id"]))
 
 
     <!--==================Sidebar Import End=======================-->
+      <!--==================Header-topbar Import Start=======================-->
 
-
-    <main id="main" class="main">
-
-
-        <!--==================Header-topbar Import Start=======================-->
-
-        <?php 
+      <?php 
     
     include('header-topbar.php')
     
@@ -68,10 +63,16 @@ if (!isset($_SESSION["staff_login_id"]))
         <!--==================Header-topbar Import End=======================-->
 
 
+
+    <main id="main" class="main">
+
+
+      
+
         <div class="pagetitle">
             <h1>Account Setting</h1>
             <nav>
-                <ol class=" breadcrumb">
+                <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a href="index.php">Home</a></li>
                     <li class="breadcrumb-item active">Dashboard</li>
                 </ol>
@@ -265,8 +266,8 @@ if (!isset($_SESSION["staff_login_id"]))
                                                     <div class="input-group">
                                                         <input type="password" id="current_password"
                                                             placeholder="Current Password">
-                                                        <span class="toggle-password" onclick="togglePasswordVisibility('
-            current_password_toggle')">
+                                                        <span class="toggle-password"
+                                                            onclick="togglePasswordVisibility('current_password_toggle')">
                                                             <i class="uil uil-eye-slash"
                                                                 id="current_password_toggle"></i>
                                                         </span>

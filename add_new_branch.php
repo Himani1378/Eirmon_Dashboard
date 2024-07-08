@@ -18,11 +18,10 @@ require('connection.php');
     <title>Add New Branch</title>
 
     <!-- MDB -->
-
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.1.0/mdb.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.4.2/mdb.min.css" rel="stylesheet" />
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
@@ -35,16 +34,14 @@ require('connection.php');
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
-        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
 
     <style>
-    span.badge.badge-success.rounded-pill.d-inline {
-        background-color: #9e86ba;
-    }
+        span.badge.badge-success.rounded-pill.d-inline {
+            background-color: #9e86ba;
+        }
     </style>
 
 </head>
@@ -57,15 +54,17 @@ require('connection.php');
     ?>
     <!--================== Sidebar Import End =======================-->
 
-
-    <main id="main" class="main">
-
-        <!--================== Header-topbar Import Start =======================-->
-        <?php
+     <!--================== Header-topbar Import Start =======================-->
+     <?php
         include('header-topbar.php');
         ?>
         <!--================== Header-topbar Import End =======================-->
 
+
+
+    <main id="main" class="main">
+
+       
 
         <div class="pagetitle">
             <h1>Add New Branch</h1>
@@ -103,8 +102,7 @@ require('connection.php');
 
                         <div class="col-md-6">
                             <div class="form-outline">
-                                <input type="text" id="branch_description" name="branch_description"
-                                    class="form-control" required />
+                                <input type="text" id="branch_description" name="branch_description" class="form-control" required />
                                 <label class="form-label">Add Branch Description</label>
                             </div>
                         </div>
@@ -127,14 +125,12 @@ require('connection.php');
                             <div class="form-outline">
 
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="branch_abn_pan_type" value="0"
-                                        id="abnRadio" />
+                                    <input class="form-check-input" type="radio" name="branch_abn_pan_type" value="0" id="abnRadio" />
                                     <label class="form-check-label" for="abnRadio">ABN</label>
                                 </div>
 
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="branch_abn_pan_type" value="1"
-                                        id="panRadio" />
+                                    <input class="form-check-input" type="radio" name="branch_abn_pan_type" value="1" id="panRadio" />
                                     <label class="form-check-label" for="panRadio">PAN</label>
                                 </div>
 
@@ -156,8 +152,7 @@ require('connection.php');
 
                         <div class="col-md-6">
                             <div class="form-outline">
-                                <input type="text" id="" name="branch_bank_account_name" class="form-control"
-                                    required />
+                                <input type="text" id="" name="branch_bank_account_name" class="form-control" required />
                                 <label class="form-label">Account Name</label>
                             </div>
                         </div>
@@ -171,8 +166,7 @@ require('connection.php');
 
                         <div class="col-md-6">
                             <div class="form-outline">
-                                <input type="number" id="" name="branch_bank_account_no" class="form-control"
-                                    required />
+                                <input type="number" id="" name="branch_bank_account_no" class="form-control" required />
                                 <label class="form-label">Account Number</label>
                             </div>
                         </div>
@@ -232,8 +226,7 @@ require('connection.php');
 
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <!-- adding jquery cdn for ajax -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
-        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 
 
 
@@ -241,11 +234,11 @@ require('connection.php');
 
 
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
     </script>
     <!-- MDB -->
-
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.1.0/mdb.umd.min.js">
+    </script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.4.2/mdb.min.js"></script>
 
     <script src="https://cdn.canvasjs.com/canvasjs.min.js"></script>

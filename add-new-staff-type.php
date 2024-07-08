@@ -1,9 +1,10 @@
 <?php
 session_start();
-if (!isset($_SESSION["staff_login_id"])) {
+if (!isset($_SESSION["staff_login_id"]))
+    {
     header("Location: login.php");
-}
-require('connection.php');
+    }
+require ('connection.php');
 
 
 ?>
@@ -19,7 +20,8 @@ require('connection.php');
 
     <!-- MDB -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.1.0/mdb.min.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
@@ -32,9 +34,11 @@ require('connection.php');
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet" />
 
     <style>
         span.badge.badge-success.rounded-pill.d-inline {
@@ -48,18 +52,18 @@ require('connection.php');
 
     <!--==================Sidebar Import Start=======================-->
     <?php
-    include('sidebar.php');
+    include ('sidebar.php');
     ?>
     <!--================== Sidebar Import End =======================-->
-
+    <!--================== Header-topbar Import Start =======================-->
+    <?php
+    include ('header-topbar.php');
+    ?>
+    <!--================== Header-topbar Import End =======================-->
 
     <main id="main" class="main">
 
-        <!--================== Header-topbar Import Start =======================-->
-        <?php
-        include('header-topbar.php');
-        ?>
-        <!--================== Header-topbar Import End =======================-->
+
 
 
         <div class="pagetitle">
@@ -85,7 +89,8 @@ require('connection.php');
 
                         <div class="col-md-6">
                             <div class="form-outline">
-                                <input type="text" id="staff_type_name" name="staff_type_name" class="form-control" required />
+                                <input type="text" id="staff_type_name" name="staff_type_name" class="form-control"
+                                    required />
                                 <label class="form-label">Add Staff Type</label>
                             </div>
                         </div>
@@ -143,7 +148,8 @@ require('connection.php');
 
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <!-- adding jquery cdn for ajax -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 
 
 
@@ -152,8 +158,9 @@ require('connection.php');
     <!-- <script src="css/ajax_function.js"></script> -->
 
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
+        </script>
     <!-- MDB -->
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.1.0/mdb.umd.min.js">
     </script>
