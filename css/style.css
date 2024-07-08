@@ -670,7 +670,7 @@ textarea.form-control {
 }
 
 .table th {
-    font-weight: 500;
+    font-weight: 600;
     font-size: 12px !important;
 }
 
@@ -1804,7 +1804,7 @@ form.accountActivation .form-check .sub-label {
 
 
 .avatar-group li.avatar.pull-up img {
-    max-width: 55px;
+    max-width: 40px;
     border: 2px solid #fff;
 }
 

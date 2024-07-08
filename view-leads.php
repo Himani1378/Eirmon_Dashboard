@@ -8,6 +8,7 @@ if (!isset($_SESSION["staff_login_id"]))
 <?php
 include ("connection.php");
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -20,9 +21,6 @@ include ("connection.php");
     <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.1.0/mdb.min.css" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-
-    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/5.0.1/css/fixedColumns.dataTables.css">
 
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
@@ -43,26 +41,31 @@ include ("connection.php");
     .btn-class {
         display: flex;
         justify-content: space-between;
-        margin-bottom: 0px;
         align-items: center;
-
+        margin-bottom: 10px;
     }
+
     .btn-class h2 {
         margin-bottom: 0px;
-        
+
     }
 
     button.archive-btn {
         background-color: #19aeff;
         border: none;
-        padding: 10px;
+        padding: 7px 8px;
         border-radius: 5px;
+        color: #fff;
+        font-weight: 500;
+        font-size: 12px;
+        letter-spacing: 0.6px;
     }
 
     button.archive-btn a {
         color: #fff;
-        font-size: 15px;
-        font-weight: 700;
+        font-weight: 500;
+        font-size: 12px;
+        letter-spacing: 0.6px;
     }
 
     a.user-status {
@@ -73,10 +76,11 @@ include ("connection.php");
     button.tooltip-btn {
         background-color: #19aeff;
         border: none;
-        padding: 10px;
+        padding: 7px 8px;
         border-radius: 5px;
         color: #fff;
-        font-weight: 600;
+        font-weight: 500;
+        font-size: 12px;
         letter-spacing: 0.6px;
     }
 
@@ -92,33 +96,84 @@ include ("connection.php");
         margin-bottom: 5px;
     }
 
-    th,
-    td {
-        white-space: nowrap;
+    .table-filter {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
     }
 
-    div.dataTables_wrapper {
-        width: 800px;
-        margin: 0 auto;
+    .table-filter .entries-container {
+        display: flex;
     }
 
-    th input {
-        padding: 6px 10px;
-        font-size: 12px;
+    .table-filter .entries-container {
+        display: flex;
+        align-items: center;
+    }
+
+    .table-filter .entries-container .form-select {
+        width: 70px;
+        margin-right: 10px;
+        color: #000;
+        font-weight: 500;
+        display: inline-block;
+        margin-bottom: 0;
+    }
+
+    .table-filter .entries-container label {
+        color: #000;
         font-weight: 500;
     }
 
-    th input::placeholder {
-        font-size: 12px;
-        font-weight: 500;
+    .table-filter .search-container {
+        display: flex;
+        align-items: center;
     }
 
-    section.lead-project-table .dt-search {
-        display: none;
+    .table-filter .search-container input {
+        margin-left: 5px;
+        padding: 5px 10px;
+        color: #666;
+        font-size: 15px;
     }
+
+    td.todo-bg {
+        background-color: #37C020;
+        color: #fff;
+    }
+
+    td.in-progress-bg {
+        background-color: #18C7FF;
+        color: #fff;
+    }
+
+
+    a.lead-view i {
+        color: #00639A;
+    }
+
+    a.lead-edit {
+        background-color: #0AB39C;
+        color: #fff;
+        padding: 3px 6px;
+        margin: 0 5px;
+        border-radius: 2px;
+    }
+
+    a.lead-delete {
+        background-color: #FF0A0A;
+        color: #fff;
+        padding: 3px 6px;
+        border-radius: 2px;
+        border-radius: 2px;
+    }
+
+
+    /*  */
     </style>
 </head>
- 
+
 
 <body>
     <!--==================Sidebar Import Start=======================-->
@@ -138,7 +193,7 @@ include ("connection.php");
 
     <main id="main" class="main">
 
-       
+
 
         <div class="pagetitle">
             <h1>View Leads</h1>
@@ -152,12 +207,16 @@ include ("connection.php");
         <!-- End Page Title -->
 
 
+
+
+
+
         <section class="lead-project-table">
             <div class="row">
                 <div class="col-md-12">
                     <div class="main-table">
                         <div class="btn-class">
-                            <h2 class="table-heading">Lead's List</h2>
+                            <h2 class="table-heading">Leads</h2>
                             <div class="add-lead-btn">
                                 <button type="button" class="tooltip-btn" data-mdb-ripple-init data-mdb-tooltip-init
                                     data-mdb-placement="top" title="Add new Lead">
@@ -165,21 +224,39 @@ include ("connection.php");
                                 </button>
                                 <button class="archive-btn"><a href="archive-leads.php">Archive</a></button>
                             </div>
-
-
                         </div>
                         <div class="lead-table">
                             <div class="table-responsive box">
-                                <?php include ("connection.php");
-                $sql = "SELECT * FROM  lead_project_data_table JOIN lead_by_data_table ON lead_project_data_table.lead_project_lead_by_id = lead_by_data_table.lead_by_id JOIN lead_status_data_table ON lead_project_data_table.lead_project_lead_status_id = lead_status_data_table.lead_status_id JOIN client_data_table ON lead_project_data_table.lead_project_client_name_id = client_data_table.client_id WHERE lead_project_user_status = 1";
-                $result = mysqli_query($conn, $sql);
-                if (mysqli_num_rows($result) > 0)
-                  {
-                  ?>
-                                <table id="add_lead" class="table align-middle mb-0 bg-white">
+                                <div class="table-filter">
+                                    <div class="entries-container">
+                                        <select id="entriesPerPage" onchange="updateTable()" class="form-select">
+                                            <option value="5">5</option>
+                                            <option value="10">10</option>
+                                            <option value="15">15</option>
+                                        </select>
+                                        <label for="entriesPerPage">Entries Per Page</label>
+                                    </div>
+                                    <div class="search-container">
+                                        <label class="search-filter">Search:</label>
+                                        <input type="text" id="searchInput" class="form-control"
+                                            placeholder="Search for names.." oninput="updateTable()">
+                                    </div>
+                                </div>
+
+                                <?php
+include("connection.php");
+$sql = "SELECT * FROM lead_project_data_table 
+        JOIN lead_by_data_table ON lead_project_data_table.lead_project_lead_by_id = lead_by_data_table.lead_by_id 
+        JOIN lead_status_data_table ON lead_project_data_table.lead_project_lead_status_id = lead_status_data_table.lead_status_id 
+        JOIN client_data_table ON lead_project_data_table.lead_project_client_name_id = client_data_table.client_id 
+        WHERE lead_project_user_status = 1";
+$result = mysqli_query($conn, $sql);
+if (mysqli_num_rows($result) > 0) {
+?>
+                                <table id="tableBody" class="display table align-middle m-0 bg-white">
                                     <thead class="bg-light">
                                         <tr>
-                                            <th>Lead Project Name</th>
+                                            <th>Lead Name</th>
                                             <th>Client Name</th>
                                             <th>Phone No.</th>
                                             <th>Location</th>
@@ -187,107 +264,134 @@ include ("connection.php");
                                             <th>Lead Status</th>
                                             <th>Followup Date </th>
 
-                                            <th>Edit </th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <?php while ($row = mysqli_fetch_array($result))
-                      {
+                                        <?php
+                                while ($row = mysqli_fetch_array($result)) {
+                                    $id_secure = $row["lead_project_table_id"];
+                                    $id_secure_url = urlencode($id_secure);
+                                    $id_secure_code = base64_encode($id_secure_url);
 
-                      $id_secure = $row["lead_project_table_id"];
-                      $id_secure_url = urlencode($id_secure);
-                      $id_secure_code = base64_encode($id_secure_url);
+                                    // Determine the color based on the lead status
+                                    $status_color = '';
+                                    switch ($row['lead_status'])
+                                        {
+                                        case 'Todo':
+                                            $status_color = 'background-color: #37C020; color: #fff; padding:5px 12px;';
+                                            break;
+                                        case 'In Talks':
+                                            $status_color = 'background-color: #FFB119; color: #fff;  padding:5px 12px;';
+                                            break;
+                                            case 'Matured':
+                                                $status_color = 'background-color: #00639A; color: #fff; padding:5px 12px;';
+                                                break;
+                                                case 'Halted':
+                                                    $status_color = 'background-color: #FF0A0A; color: color: #fff; padding:5px 12px;';
+                                                    break;
+                                                    case 'In Process':
+                                                        $status_color = 'background-color: #18C7FF; color: #fff; padding:5px 12px;';
+                                                        break;
+                                        // Add more cases if needed
+                                        default:
+                                            $status_color = 'background-color: #666; color: #fff;';
+                                            break;
+                                        }
 
-                      ?>
+                                ?>
                                         <tr>
                                             <td>
                                                 <div class="d-flex align-items-center">
-                                                    <div class="ms-3">
-                                                        <p class="fw-bold mb-1"><a class="projects-heading"
-                                                                href="action-view-leads.php?id=<?php echo $id_secure_code; ?>"><?php echo $row['lead_project_name']; ?></a>
+                                                    <div class="">
+                                                        <p class="fw-bold mb-1">
+                                                            <a class="projects-heading"
+                                                                href="action-view-leads.php?id=<?php echo $id_secure_code; ?>">
+                                                                <?php echo $row['lead_project_name']; ?>
+                                                            </a>
                                                         </p>
-
                                                     </div>
                                                 </div>
                                             </td>
                                             <td>
                                                 <p class="fw-normal mb-1"><?php echo $row['client_name']; ?></p>
-
                                             </td>
                                             <td>
                                                 <p class="fw-normal mb-1"><?php echo $row['lead_project_phone_no']; ?>
                                                 </p>
-
                                             </td>
                                             <td><?php echo $row['lead_project_location']; ?></td>
                                             <td><?php echo $row['lead_by']; ?></td>
-                                            <td><?php echo $row['lead_status']; ?></td>
-                                            <td><?php echo $row['lead_project_followup_date']; ?></td>
-
-
                                             <td>
-                                                <div class="action-eye">
-                                                    <a class=""
-                                                        href="edit-leads.php?id=<?php echo $id_secure_code; ?>"><i
-                                                            class="uil uil-pen"></i></a>
-                                                </div>
+                                                <span class="badge rounded-pill d-inline "
+                                                    style="<?php echo $status_color; ?>">
+                                                    <?php echo $row['lead_status']; ?>
+                                                </span>
+
                                             </td>
+
+
+                                            <td><?php echo date('d/m/Y', strtotime($row['lead_project_followup_date'])); ?>
+                                            </td>
+
+
+
                                             <td>
                                                 <div class="action-eye">
                                                     <?php
-                              $query = "SELECT lead_project_user_status FROM lead_project_data_table WHERE lead_project_table_id = $id_secure_url";
-                              $result_status = mysqli_query($conn, $query);
+                                            $query = "SELECT lead_project_user_status FROM lead_project_data_table WHERE lead_project_table_id = $id_secure";
+                                            $result_status = mysqli_query($conn, $query);
 
-                              if ($result_status)
-                                {
-                                $row_status = mysqli_fetch_assoc($result_status);
-                                $status = $row_status['lead_project_user_status'];
+                                            if ($result_status) {
+                                                $row_status = mysqli_fetch_assoc($result_status);
+                                                $status = $row_status['lead_project_user_status'];
 
-                                $actionText = ($status == 1) ? '<i class="uil uil-toggle-on"></i>' : '<i class="uil uil-toggle-off"></i>';
+                                                $actionText = ($status == 1) ? '<i class="uil uil-toggle-on"></i>' : '<i class="uil uil-toggle-off"></i>';
 
-                                echo '<a class="user-status" href="lead-user-status.php?lead_project_table_id=' . $id_secure_code . '">' . $actionText . '</a>';
-                                } else
-                                {
-                                echo "Error fetching status from the database: " . mysqli_error($conn);
-                                }
-                              ?>
+                                                echo '<a class="user-status" href="lead-user-status.php?lead_project_table_id=' . $id_secure_code . '">' . $actionText . '</a>';
+                                            } else {
+                                                echo "Error fetching status from the database: " . mysqli_error($conn);
+                                            }
+                                            ?>
+                                                    <a class="lead-view" href="">
+                                                        <i class="uil uil-eye"></i>
+                                                    </a>
+
+                                                    <a class="lead-edit"
+                                                        href="edit-leads.php?id=<?php echo $id_secure_code; ?>">
+                                                        Edit
+                                                    </a>
+
+                                                    <a class="lead-delete" href="">
+                                                        Delete
+                                                    </a>
+
                                                 </div>
                                             </td>
                                         </tr>
                                         <?php
-                      }
-                    ?>
+                                }
+                                ?>
                                     </tbody>
-
-                                    <tfoot>
-                                        <tr>
-                                            <th>Lead Project Name</th>
-                                            <th>Client Name</th>
-                                            <th>Phone No.</th>
-                                            <th>Location</th>
-                                            <th>Lead By</th>
-                                            <th>Lead Status</th>
-                                            <th>Followup Date </th>
-                                            <th>Edit </th>
-                                            <th>Action</th>
-                                        </tr>
-                                    </tfoot>
                                 </table>
-
                                 <?php
-                  } else
-                  {
-                  echo "No records found.";
-                  }
-                ?>
-
+                        } else {
+                            echo "No records found.";
+                        }
+                        ?>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
+
+
+
+
+
+
+
     </main>
 
 
@@ -307,41 +411,51 @@ include ("connection.php");
     <!-- MDB -->
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.1.0/mdb.umd.min.js">
     </script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
-        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
-    <script src="https://cdn.datatables.net/fixedcolumns/5.0.1/js/dataTables.fixedColumns.js"></script>
+
+
 
     <script>
-    $(document).ready(function() {
-        // Setup - add a text input to each footer cell
-        $('#add_lead tfoot th').each(function(i) {
-            var title = $('#add_lead thead th')
-                .eq($(this).index())
-                .text();
-            $(this).html(
-                '<input type="text" placeholder="' + title + '" data-index="' + i + '" />'
-            );
+    let entriesPerPage = 5;
+
+    function updateTable() {
+        entriesPerPage = parseInt(document.getElementById('entriesPerPage').value);
+        const tableBody = document.getElementById('tableBody');
+        const rows = tableBody.getElementsByTagName('tr');
+        const totalEntries = rows.length;
+
+        let filter = document.getElementById('searchInput').value.toLowerCase();
+        let filteredRows = Array.from(rows).filter(row => {
+            // Iterate through all cells in the row
+            let cells = row.getElementsByTagName("td");
+            for (let cell of cells) {
+                if (cell.textContent.toLowerCase().includes(filter)) {
+                    return true;
+                }
+            }
+            return false;
         });
 
-        // DataTable
-        var table = $('#add_lead').DataTable({
-            scrollY: '300px',
-            scrollX: true,
-            scrollCollapse: true,
-            paging: false,
-            fixedColumns: true
-        });
+        // Hide all rows
+        for (let i = 0; i < totalEntries; i++) {
+            rows[i].style.display = 'none';
+        }
 
-        // Filter event handler
-        $(table.table().container()).on('keyup', 'tfoot input', function() {
-            table
-                .column($(this).data('index'))
-                .search(this.value)
-                .draw();
-        });
+        // Display filtered rows within the pagination limits
+        let start = 0;
+        let end = Math.min(start + entriesPerPage, filteredRows.length);
+
+        for (let i = start; i < end; i++) {
+            filteredRows[i].style.display = '';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        updateTable();
     });
     </script>
+
+
+
 </body>
 
 </html>
