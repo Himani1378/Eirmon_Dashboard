@@ -70,7 +70,7 @@
                         <i class="bi bi-check-circle text-success"></i>
                         <div>
                             <h4>Sit rerum fuga</h4>
-                            <p>Quae dolorem earum veritatis oditseno</p>
+                            <p>Quae dolorem earum veritatis oditseno 1</p>
                             <p>2 hrs. ago</p>
                         </div>
                     </li>
@@ -182,54 +182,54 @@
                     {
                     $row = mysqli_fetch_assoc($result);
                     ?>
-                    <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+                <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
 
-                        <img src="images/<?php echo $_SESSION['staff_login_id'];
+                    <img src="images/<?php echo $_SESSION['staff_login_id'];
                         echo "/" . $row['sphoto']; ?>" class="rounded-circle" alt="" />
-                        <span class="d-none d-md-block dropdown-toggle ps-2">
-                            <?php echo $row['staff_details_first_name'] . ' ' . $row['staff_details_last_name']; ?>
-                        </span>
-                    </a><!-- End Profile Iamge Icon -->
+                    <span class="d-none d-md-block dropdown-toggle ps-2">
+                        <?php echo $row['staff_details_first_name'] . ' ' . $row['staff_details_last_name']; ?>
+                    </span>
+                </a><!-- End Profile Iamge Icon -->
 
-                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
-                        <li class="dropdown-header">
-                            <h6> <?php echo $row['staff_details_first_name'] . ' ' . $row['staff_details_last_name']; ?>
-                            </h6>
-                            <span></span>
-                        </li>
-                        <li>
-                            <hr class="dropdown-divider" />
-                        </li>
-                        <li>
-                            <a class="dropdown-item d-flex align-items-center" href="profile.php">
-                                <i class="bi bi-person"></i>
-                                <span>My Profile</span>
-                            </a>
-                        </li>
-                        <li>
-                            <hr class="dropdown-divider" />
-                        </li>
+                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+                    <li class="dropdown-header">
+                        <h6> <?php echo $row['staff_details_first_name'] . ' ' . $row['staff_details_last_name']; ?>
+                        </h6>
+                        <span></span>
+                    </li>
+                    <li>
+                        <hr class="dropdown-divider" />
+                    </li>
+                    <li>
+                        <a class="dropdown-item d-flex align-items-center" href="profile.php">
+                            <i class="bi bi-person"></i>
+                            <span>My Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <hr class="dropdown-divider" />
+                    </li>
 
-                        <li>
-                            <a class="dropdown-item d-flex align-items-center" href="account-setting.php">
-                                <i class="uil uil-setting"></i>
-                                <span>Setting</span>
-                            </a>
-                        </li>
+                    <li>
+                        <a class="dropdown-item d-flex align-items-center" href="account-setting.php">
+                            <i class="uil uil-setting"></i>
+                            <span>Setting</span>
+                        </a>
+                    </li>
 
-                        
-                        <li>
-                            <hr class="dropdown-divider" />
-                        </li>
 
-                        <li>
-                            <a class="dropdown-item d-flex align-items-center" href="logout.php">
-                                <i class="bi bi-box-arrow-right"></i>
-                                <span>Logout</span>
-                            </a>
-                        </li>
-                    </ul>
-                    <?php
+                    <li>
+                        <hr class="dropdown-divider" />
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item d-flex align-items-center" href="logout.php">
+                            <i class="bi bi-box-arrow-right"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+                <?php
                     }
 
                 ?>
