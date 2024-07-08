@@ -81,19 +81,21 @@ if (isset($_POST['submit_domain'])) {
 
   <!--==================Sidebar Import End=======================-->
 
+  <!--==================Header-topbar Import Start=======================-->
+
+  <?php
+
+include('header-topbar.php')
+
+
+?>
+<!--==================Header-topbar Import End=======================-->
+
 
   <main id="main" class="main">
 
 
-    <!--==================Header-topbar Import Start=======================-->
-
-    <?php
-
-    include('header-topbar.php')
-
-
-    ?>
-    <!--==================Header-topbar Import End=======================-->
+    
 
     <div class="pagetitle">
       <h1>Add New Domain</h1>

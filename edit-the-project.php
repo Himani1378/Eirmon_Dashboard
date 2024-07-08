@@ -138,10 +138,7 @@ if (isset($_POST['submit-btn'])) {
 
   <!--==================Sidebar Import End=======================-->
 
-
-  <main id="main" class="main">
-
-
+  
     <!--==================Header-topbar Import Start=======================-->
 
     <?php
@@ -151,6 +148,11 @@ if (isset($_POST['submit-btn'])) {
 
     ?>
     <!--==================Header-topbar Import End=======================-->
+
+
+  <main id="main" class="main">
+
+
 
 
     <div class="pagetitle">

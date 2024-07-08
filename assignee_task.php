@@ -59,19 +59,21 @@ include('connection.php');
 
     <!--==================Sidebar Import End=======================-->
 
+     <!--==================Header-topbar Import Start=======================-->
+
+     <?php
+
+include('header-topbar.php')
+
+
+?>
+<!--==================Header-topbar Import End=======================-->
+
 
     <main id="main" class="main">
 
 
-        <!--==================Header-topbar Import Start=======================-->
-
-        <?php
-
-        include('header-topbar.php')
-
-
-        ?>
-        <!--==================Header-topbar Import End=======================-->
+       
 
         <div class="pagetitle">
             <h1>Add New Task</h1>

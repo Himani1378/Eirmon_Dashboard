@@ -87,10 +87,7 @@ include('connection.php');
 
   <!--==================Sidebar Import End=======================-->
 
-
-  <main id="main" class="main">
-
-
+  
     <!--==================Header-topbar Import Start=======================-->
 
     <?php
@@ -101,6 +98,11 @@ include('connection.php');
 
       ?>
     <!--==================Header-topbar Import End=======================-->
+
+
+  <main id="main" class="main">
+
+
 
     <div class="pagetitle">
       <h1>Add New Inventory</h1>

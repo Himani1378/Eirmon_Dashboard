@@ -23,10 +23,6 @@ function dateDiffInDays($date1, $date2)
 
     return $daysDifference;
 }
-
-
-
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -120,19 +116,21 @@ function dateDiffInDays($date1, $date2)
 
     <!--==================Sidebar Import End=======================-->
 
+      <!--==================Header-topbar Import Start=======================-->
+
+      <?php
+
+include('header-topbar.php');
+
+
+?>
+<!--==================Header-topbar Import End=======================-->
+
 
     <main id="main" class="main">
 
 
-        <!--==================Header-topbar Import Start=======================-->
-
-        <?php
-
-        include('header-topbar.php');
-
-
-        ?>
-        <!--==================Header-topbar Import End=======================-->
+      
 
 
         <div class="pagetitle">
@@ -212,8 +210,7 @@ function dateDiffInDays($date1, $date2)
 
                                     <div id="project_progress_percentage_bar" style="display: none;">
 
-                                        <!-- using load_project_progress_percentage_ba
-                                        r fun to view this number -->
+                                        <!-- using load_project_progress_percentage_bar fun to view this number -->
 
                                     </div>
 
@@ -257,12 +254,14 @@ function dateDiffInDays($date1, $date2)
                                                 <div class="icon">
                                                     <i class="uil uil-chart-bar"></i>
                                                 </div>
+
                                                 <div class="content">
                                                     <h4>Total Task:</h4>
                                                     <p id="project_total_task_id">
                                                         <!-- using load_project_total_task fun to view this number -->
                                                     </p>
                                                 </div>
+
                                             </div>
                                         </div>
                                         <div class="col-md-3">

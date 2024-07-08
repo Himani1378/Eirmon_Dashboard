@@ -49,15 +49,17 @@ $branch_id_secure_decode = base64_decode($branch_id_decode_url);
     ?>
     <!--================== Sidebar Import End =======================-->
 
-
-    <main id="main" class="main">
-
-        <!--================== Header-topbar Import Start =======================-->
-        <?php
+    <!--================== Header-topbar Import Start =======================-->
+    <?php
         include('header-topbar.php');
         ?>
         <!--================== Header-topbar Import End =======================-->
 
+
+
+    <main id="main" class="main">
+
+        
 
         <div class="pagetitle">
             <h1>Update Team</h1>

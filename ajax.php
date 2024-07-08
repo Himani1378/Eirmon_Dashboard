@@ -1340,9 +1340,6 @@ else if (isset($_POST['remove_collaborator_btn_id'])) {
 else if (isset($_POST['project_attachments_lead_project_table_id']) && isset($_FILES['project_attachments_path'])) {
 
     $project_attachments_lead_project_table_id = $_POST['project_attachments_lead_project_table_id'];
-
-
-
     $file_names = $_FILES['project_attachments_path']['name'];
     $file_tmp_names = $_FILES['project_attachments_path']['tmp_name'];
 
@@ -1501,9 +1498,9 @@ else if (!empty($_GET['type']) && $_GET['type'] == 'staff_details_data_table_id_
         $output .= "
 
 <div class='col-md-6'>
-<div class='form-outline'>
-      <input type='text' name='staff_details_first_name_update' value='{$row['staff_details_first_name']}' class='form-control' required />
-     <label class='form-label'>First name</label>
+    <div class='form-outline'>
+        <input type='text' name='staff_details_first_name_update' value='{$row['staff_details_first_name']}' class='form-control' required />
+        <label class='form-label'>First Name</label>
     </div>
 </div>
 
@@ -1515,7 +1512,7 @@ else if (!empty($_GET['type']) && $_GET['type'] == 'staff_details_data_table_id_
 </div>
 
 <div class='col-md-6'>
-    <div class='form-outline' >
+    <div class='form-outline'>
         <input type='hidden' name='staff_details_login_id_update' value='{$staff_details_login_id}' class='form-control' id='' required />
         <input type='email' name='staff_login_email_update' value='{$row['staff_login_email']}' class='form-control' id='' required />
         <label for='' class='form-label'>Email</label>
@@ -1523,21 +1520,21 @@ else if (!empty($_GET['type']) && $_GET['type'] == 'staff_details_data_table_id_
 </div>
 
 <div class='col-md-6'>
-    <div class='form-outline' >
+    <div class='form-outline'>
         <input type='text' name='staff_login_password_update' class='form-control' id='' required />
         <label for='' class='form-label'>Password</label>
     </div>
 </div>
 
 <div class='col-md-6'>
-    <div class='form-outline' >
+    <div class='form-outline'>
         <input type='text' name='staff_details_phone_no_update' value='{$row['staff_details_phone_no']}' class='form-control' id='' required />
         <label for='' class='form-label'>Phone No*</label>
     </div>
 </div>
 
 <div class='col-md-6'>
-    <div class='form-outline' >
+    <div class='form-outline'>
         <input type='date' name='staff_details_dob_update' value='{$row['staff_details_dob']}' class='form-control' id='' required />
         <label for='' class='form-label'>DOB</label>
     </div>
@@ -1545,7 +1542,7 @@ else if (!empty($_GET['type']) && $_GET['type'] == 'staff_details_data_table_id_
 
         $output .= "
 <div class='col-md-6'>
-    <div class='form-outline' >
+    <div class='form-outline'>
         <div class='form-check form-check-inline'>
             <input class='form-check-input' type='radio' name='staff_details_gender_update' value='male' id='maleRadio'";
         $output .= ($row['staff_details_gender'] == 'male') ? ' checked' : '';
@@ -1604,7 +1601,7 @@ else if (!empty($_GET['type']) && $_GET['type'] == 'staff_details_data_table_id_
 </div>
 
 <div class='col-md-6'>
-    <div class='form-outline' >
+    <div class='form-outline'>
         <input type='text' name='staff_details_address_update' value='{$row['staff_details_address']}' class='form-control' id='' required />
         <label for='' class='form-label'>Address</label>
     </div>
@@ -2780,7 +2777,7 @@ else if (!empty($_GET['type']) && $_GET['type'] == 'load_all_announcement') {
 // --------------------------------------- load dashboard announcement view ----------------------------------------------------------
 else if (!empty($_GET['type']) && $_GET['type'] == 'load_dashboard_announcement') {
 
-    $sql = "SELECT announcement,staff_details_first_name,staff_details_last_name FROM announcement_data JOIN staff_details_data_table ON staff_details_data_table.staff_details_login_id = announcement_data.announcement_staff_login_id ORDER BY announcement_table_id DESC LIMIT 3 ";
+    $sql = "SELECT announcement_date,announcement_time,announcement,staff_details_first_name,staff_details_last_name FROM announcement_data JOIN staff_details_data_table ON staff_details_data_table.staff_details_login_id = announcement_data.announcement_staff_login_id ORDER BY announcement_table_id DESC LIMIT 3 ";
     $result = mysqli_query($conn, $sql) or die(mysqli_error($conn));
     $output = "";
 
@@ -2792,11 +2789,11 @@ else if (!empty($_GET['type']) && $_GET['type'] == 'load_dashboard_announcement'
 
             $output .= "
 
-            <div class='announcement-box'>
+            <div class='announcement-box mb-4'>
                 <div class='card '>
                     <div class='card-header'>
                         <h5>{$row['staff_details_first_name']} {$row['staff_details_last_name']}</h5>
-                        
+                        <small>{$row['announcement_date']} {$row['announcement_time']}</small>
                     </div>
             
                     <div class='card-body'>

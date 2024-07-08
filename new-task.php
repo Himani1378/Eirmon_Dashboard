@@ -45,20 +45,20 @@
 
 
     <!--==================Sidebar Import End=======================-->
+  <!--==================Header-topbar Import Start=======================-->
 
-
-    <main id="main" class="main">
-
-
-        <!--==================Header-topbar Import Start=======================-->
-
-        <?php 
+  <?php 
     
     include('header-topbar.php')
     
     
     ?>
         <!--==================Header-topbar Import End=======================-->
+
+    <main id="main" class="main">
+
+
+      
 
 
         <div class="pagetitle">

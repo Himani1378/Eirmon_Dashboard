@@ -475,7 +475,9 @@
         font-size: 30px;
     }
 
- 
+    .payment-history-box {
+        margin-bottom: 40px;
+    }
 
     .total-icome-chart-area {
         margin-bottom: 40px;
@@ -522,9 +524,7 @@
         width: 70%;
     }
 
-    .leads-generate {
-        height: 282px;
-    }
+
 
 
 

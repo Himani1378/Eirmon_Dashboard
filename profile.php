@@ -37,100 +37,100 @@ include ("connection.php");
     <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet" />
     <style>
-    .profile-cover__img {
-        display: flex;
-        border-radius: 11px;
-        z-index: 1;
-        /* border: 1px solid #edebeb !important; */
-        background-color: #fff !important;
-        padding: 0;
-    }
+        .profile-cover__img {
+            display: flex;
+            border-radius: 11px;
+            z-index: 1;
+            /* border: 1px solid #edebeb !important; */
+            background-color: #fff !important;
+            padding: 0;
+        }
 
-    .profile-cover__img .card-body {
-        flex: 1 1 auto;
-        padding: 1.25rem;
-        margin: 0;
-        position: relative;
-    }
+        .profile-cover__img .card-body {
+            flex: 1 1 auto;
+            padding: 1.25rem;
+            margin: 0;
+            position: relative;
+        }
 
-    .profile-cover__img .profile-img-1 {
-        position: relative;
-        display: inline-block;
-    }
+        .profile-cover__img .profile-img-1 {
+            position: relative;
+            display: inline-block;
+        }
 
-    .profile-cover__img .profile-img-1 img {
-        /* border: 1px solid #017e90; */
-        border-radius: 0;
-        /* Changed from 50% to 0 to make the image square */
-        width: 7rem;
-        height: 7rem;
-    }
+        .profile-cover__img .profile-img-1 img {
+            /* border: 1px solid #017e90; */
+            border-radius: 0;
+            /* Changed from 50% to 0 to make the image square */
+            width: 7rem;
+            height: 7rem;
+        }
 
-    .profile-cover__img .profile-img-1 .avatar-icons {
-        inset-block-end: 2%;
-        inset-inline-end: 0.4rem;
-    }
+        .profile-cover__img .profile-img-1 .avatar-icons {
+            inset-block-end: 2%;
+            inset-inline-end: 0.4rem;
+        }
 
-    .tx-fixed-white {
-        color: #ffffff !important;
-    }
+        .tx-fixed-white {
+            color: #ffffff !important;
+        }
 
-    .bg-primary {
-        background-color: #19aeff !important;
-    }
+        .bg-primary {
+            background-color: #19aeff !important;
+        }
 
-    .avatar-icons {
-        position: absolute;
-        inset-block-end: -10%;
-        inset-inline-end: -0.5rem;
-        width: 1.5rem;
-        height: 1.5rem;
-        font-size: 0.7rem;
-        border: 1px solid #fff;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+        .avatar-icons {
+            position: absolute;
+            inset-block-end: -10%;
+            inset-inline-end: -0.5rem;
+            width: 1.5rem;
+            height: 1.5rem;
+            font-size: 0.7rem;
+            border: 1px solid #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-    .input-photo {
-        position: absolute;
-        opacity: 0;
-        height: 100%;
-        width: 100%;
-    }
+        .input-photo {
+            position: absolute;
+            opacity: 0;
+            height: 100%;
+            width: 100%;
+        }
 
-    .btn-info {
-        color: #ffffff !important;
-        background: #19aeff !important;
-        border-color: #19aeff;
-        font-size: 12px;
-        margin: 5px 0px 5px 0px;
-    }
+        .btn-info {
+            color: #ffffff !important;
+            background: #19aeff !important;
+            border-color: #19aeff;
+            font-size: 12px;
+            margin: 5px 0px 5px 0px;
+        }
 
-    .btn-primary:hover {
-        color: #fff;
-        background-color: #00a5a2 !important;
-        border-color: #00a5a2 !important;
-        opacity: 0.8;
-    }
+        .btn-primary:hover {
+            color: #fff;
+            background-color: #00a5a2 !important;
+            border-color: #00a5a2 !important;
+            opacity: 0.8;
+        }
 
-    .btn-primary {
-        color: #fff;
-        background-color: #00a5a2 !important;
-        border-color: #00a5a2 !important;
-        font-size: 12px;
-    }
+        .btn-primary {
+            color: #fff;
+            background-color: #00a5a2 !important;
+            border-color: #00a5a2 !important;
+            font-size: 12px;
+        }
 
-    .btn-list>.btn:not(:last-child),
-    .btn-list>.button-slide-out__above:not(:last-child),
-    .btn-list>.dropdown:not(:last-child) {
-        margin-inline-end: 0.5rem;
-    }
+        .btn-list>.btn:not(:last-child),
+        .btn-list>.button-slide-out__above:not(:last-child),
+        .btn-list>.dropdown:not(:last-child) {
+            margin-inline-end: 0.5rem;
+        }
 
-    .btn {
-        box-shadow: none !important;
-    }
+        .btn {
+            box-shadow: none !important;
+        }
     </style>
 </head>
 
@@ -150,19 +150,21 @@ include ("connection.php");
 
     <!--==================Sidebar Import End=======================-->
 
+    <!--==================Header-topbar Import Start=======================-->
+
+    <?php
+
+include ('header-topbar.php');
+
+
+?>
+<!--==================Header-topbar Import End=======================-->
+
 
 
     <main id="main" class="main">
 
-        <!--==================Header-topbar Import Start=======================-->
-
-        <?php
-
-        include ('header-topbar.php');
-
-
-        ?>
-        <!--==================Header-topbar Import End=======================-->
+        
 
         <div class="pagetitle">
             <h1>Profile</h1>
@@ -187,27 +189,27 @@ include ("connection.php");
                         $row2 = mysqli_fetch_assoc($result2);
                         ?>
 
-                    <form action="personal_img_update.php" method="POST" enctype="multipart/form-data">
-                        <div class="profile-img-area">
-                            <div class="profile-img-1">
-                                <img src="images/<?php echo $_SESSION['staff_login_id'];
+                        <form action="personal_img_update.php" method="POST" enctype="multipart/form-data">
+                            <div class="profile-img-area">
+                                <div class="profile-img-1">
+                                    <img src="images/<?php echo $_SESSION['staff_login_id'];
                                     echo "/" . $row2['sphoto']; ?>" alt="img" id="profile-img" />
 
-                                <a aria-label="anchor" href="#"
-                                    class="rounded-pill avatar-icons bg-primary tx-fixed-white p-2">
-                                    <input type="file" name="sphoto" class="input-photo" id="profile-change" />
-                                    <input type="hidden" name="sphoto_old" value="<?php echo $row2['sphoto']; ?>" />
-                                    <i class="fa-solid fa-camera"></i>
-                                </a>
+                                    <a aria-label="anchor" href="#"
+                                        class="rounded-pill avatar-icons bg-primary tx-fixed-white p-2">
+                                        <input type="file" name="sphoto" class="input-photo" id="profile-change" />
+                                        <input type="hidden" name="sphoto_old" value="<?php echo $row2['sphoto']; ?>" />
+                                        <i class="fa-solid fa-camera"></i>
+                                    </a>
 
+                                </div>
+                                <div>
+                                    <button type="submit" name="img_savebtn" class="btn btn-sm btn-info">Save Image</button>
+                                </div>
                             </div>
-                            <div>
-                                <button type="submit" name="img_savebtn" class="btn btn-sm btn-info">Save Image</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <?php
+                        </form>
+                    </div>
+                    <?php
                         }
                     ?>
                 <!-- staff_details_first_name,staff_details_last_name,staff_details_phone_no,staff_details_address -->
@@ -219,9 +221,9 @@ include ("connection.php");
                     {
                     $row = mysqli_fetch_assoc($result);
                     ?>
-                <div class="profile-details">
-                    <h1> <?php echo $row['staff_details_first_name'] . ' ' . $row['staff_details_last_name']; ?></h1>
-                    <?php
+                    <div class="profile-details">
+                        <h1> <?php echo $row['staff_details_first_name'] . ' ' . $row['staff_details_last_name']; ?></h1>
+                        <?php
                         $sql1 = "SELECT * FROM team_data_table JOIN branch_data_table ON branch_data_table.branch_id = team_data_table.team_staff_branch_id JOIN staff_type_data_table ON staff_type_data_table.staff_type_id = team_data_table.team_staff_type_id";
 
                         $result1 = mysqli_query($conn, $sql1) or die('query not run');
@@ -229,27 +231,27 @@ include ("connection.php");
                             {
                             $row1 = mysqli_fetch_assoc($result1);
                             ?>
-                    <p> <span class="user-designation"><i class="bi bi-droplet-half"></i>
-                            <?php echo $row1['staff_type_name']; ?> </span>
-                        <span class="user-location"><i class="uil uil-map-marker"></i>
-                            <?php echo $row1['branch_name']; ?></span>
-                        <!-- <span class="user-joining"><i class="uil uil-schedule"></i> Joined Dec 2023</span> -->
-                    </p>
-                </div>
+                            <p> <span class="user-designation"><i class="bi bi-droplet-half"></i>
+                                    <?php echo $row1['staff_type_name']; ?> </span>
+                                <span class="user-location"><i class="uil uil-map-marker"></i>
+                                    <?php echo $row1['branch_name']; ?></span>
+                                <!-- <span class="user-joining"><i class="uil uil-schedule"></i> Joined Dec 2023</span> -->
+                            </p>
+                        </div>
 
-                <div class="profile-setting">
-                    <div class="dropdown">
-                        <button class="profile-edit-btn" id="dropdownMenuButton" data-mdb-dropdown-init
-                            data-mdb-ripple-init aria-expanded="false">
-                            <i class="uil uil-ellipsis-v"></i>
-                        </button>
-                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                            <li><a class="dropdown-item" href="edit-profile.php">Edit Profile</a></li>
-                        </ul>
-                    </div>
+                        <div class="profile-setting">
+                            <div class="dropdown">
+                                <button class="profile-edit-btn" id="dropdownMenuButton" data-mdb-dropdown-init
+                                    data-mdb-ripple-init aria-expanded="false">
+                                    <i class="uil uil-ellipsis-v"></i>
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                    <li><a class="dropdown-item" href="edit-profile.php">Edit Profile</a></li>
+                                </ul>
+                            </div>
 
-                </div>
-                <?php
+                        </div>
+                        <?php
                             }
                     }
                 ?>
@@ -360,7 +362,7 @@ include ("connection.php");
                             </div>
 
                             <div class="col-md-5 col-lg-5 col-xl-4">
-                                <div class="overview-area box-height-area">
+                                <div class="overview-area">
                                     <h2>Overview</h2>
                                     <ul>
                                         <li><span class="icon"><i class="uil uil-user"></i></span> Task Compiled:
@@ -383,7 +385,7 @@ include ("connection.php");
                             </div>
 
                             <div class="col-md-7 col-lg-7 col-xl-4">
-                                <div class="connection-area box-height-area">
+                                <div class="connection-area">
                                     <div class="connection-header">
                                         <h2>Meetings
                                         </h2>
@@ -402,53 +404,71 @@ include ("connection.php");
 
 
                                     <div class="connections-body">
-                                        <?php
+                                       
+                                                <?php
                                                 $logged_in_user_id = $_SESSION['staff_login_id'];
-                                                $sql1 = "SELECT * FROM meeting_with_staff_data JOIN meeting_data_table ON meeting_data_table.meeting_data_table_id = meeting_with_staff_data.meeting_with_staff_meeting_data_table_id   WHERE  meeting_with_staff_login_id = '$logged_in_user_id' ORDER BY meeting_date DESC LIMIT 5";
+                                                $sql1 = "SELECT * FROM meeting_with_staff_data JOIN meeting_data_table ON meeting_data_table.meeting_data_table_id = meeting_with_staff_data.meeting_with_staff_meeting_data_table_id   WHERE  meeting_with_staff_login_id = '$logged_in_user_id'";
                                                 $result1 = mysqli_query($conn, $sql1);
                                                 if (mysqli_num_rows($result1) > 0)
                                                     {
                                                     while ($row1 = mysqli_fetch_assoc($result1))
                                                         {
                                                         ?>
-                                        <div class="connection-box mb-3">
-                                            <div class="team-img">
-                                                <img src="images/icons/meeting.png" alt="">
-                                                <div class="team-box-content">
-                                                    <h4><?php echo $row1['meeting_title']; ?></h4>
-                                                    <p><i class="uil uil-schedule"></i>
-                                                        <?php echo $row1['meeting_date']; ?></p>
-                                                </div>
-                                            </div>
-                                            <div class="team-request">
-                                                <a class='meeting_data_table_id_class_btn'
-                                                    data-meeting_data_table_id='<?php echo $row1['meeting_data_table_id']; ?>'
-                                                    data-bs-toggle='modal' data-bs-target='#meeting_data_modal'>
-                                                    <span class="team-badge">View</span>
-                                                </a>
+                                                        <div class="connection-box mb-3">
+                                                        <div class="connection-img">
+                                                                <img src="images\icons\meeting.png" alt="">
+                                                                <div class="team-box-content">
+                                                                    <h4><?php echo $row1['meeting_title']; ?></h4>
+                                                                    <p><i class="uil uil-schedule"></i>
+                                                                        <?php echo $row1['meeting_date']; ?></p>
+                                                                </div>
+                                                            </div>
 
-                                            </div>
-                                        </div>
+                                                            <div class="team-request">
+                                                                <a class='meeting_data_table_id_class_btn'
+                                                                    data-meeting_data_table_id='<?php echo $row1['meeting_data_table_id']; ?>'
+                                                                    data-bs-toggle='modal' data-bs-target='#meeting_data_modal'>
+                                                                    <span class="team-badge">View</span>
+                                                                </a>
 
-
-
+                                                            </div>
+                                                        </div>
 
 
-                                        <?php
+                                                        <?php
 
                                                         }
                                                     }
 
                                                 ?>
 
+                                          
+
+
                                     </div>
                                 </div>
-
-
                             </div>
+
                             <div class="col-md-12 col-lg-12 col-xl-4">
-                                <div class="team-area box-height-area">
-                                    <?php
+                                <div class="team-area">
+                                    
+                                            <div class="team-header">
+                                                <h2>Projects And Teams</h2>
+
+                                                <div class="dropdown">
+                                                    <button class="profile-edit-btn" id="dropdownMenuButton"
+                                                        data-mdb-dropdown-init data-mdb-ripple-init aria-expanded="false">
+                                                        <i class="uil uil-ellipsis-v"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                        <li><a class="dropdown-item" href="#">Edit Profile</a></li>
+                                                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                                                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="team-body">
+                                            <?php
                                     // Ensure the session is started and the user ID is available
                                     $logged_in_user_id = $_SESSION['staff_login_id'];
 
@@ -478,27 +498,11 @@ include ("connection.php");
                                             $completion_percentage = ($total_tasks > 0) ? ($completed_tasks / $total_tasks) * 100 : 0;
                                             ?>
 
-                                    <div class="team-header">
-                                        <h2>Projects And Teams</h2>
+                                                <h3><img src="files/project_logo_img/<?php echo $row['lead_project_table_id'] . "/" . $row['lead_project_logo']; ?>"
+                                                        alt="" style="width: 45px; height: 45px"
+                                                        class="rounded-circle" /><?php echo $row['lead_project_name'] ?></h3>
 
-                                        <div class="dropdown">
-                                            <button class="profile-edit-btn" id="dropdownMenuButton"
-                                                data-mdb-dropdown-init data-mdb-ripple-init aria-expanded="false">
-                                                <i class="uil uil-ellipsis-v"></i>
-                                            </button>
-                                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                <li><a class="dropdown-item" href="#">Edit Profile</a></li>
-                                                <li><a class="dropdown-item" href="#">Another action</a></li>
-                                                <li><a class="dropdown-item" href="#">Something else here</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div class="team-body">
-                                        <h3><img src="files/project_logo_img/<?php echo $row['lead_project_table_id'] . "/" . $row['lead_project_logo']; ?>"
-                                                alt="" style="width: 45px; height: 45px"
-                                                class="rounded-circle" /><?php echo $row['lead_project_name'] ?></h3>
-
-                                        <?php
+                                                <?php
                                                 // Fetch team members for the current project
                                                 $team_sql = "SELECT * FROM task_assignee_data JOIN staff_details_data_table ON task_assignee_data.task_assignee_id = staff_details_data_table.staff_details_login_id
                                  WHERE task_assignee_project_id = '{$row['lead_project_table_id']}'";
@@ -517,20 +521,20 @@ include ("connection.php");
 
 
                                                             ?>
-                                        <div class="team-box mb-3">
-                                            <div class="team-img">
-                                                <img src="images/react.png" alt="">
-                                                <div class="team-box-content">
-                                                    <h4><?php echo $team_row['staff_details_first_name'] ?>
-                                                        <?php echo $team_row['staff_details_last_name'] ?>
-                                                    </h4>
-                                                </div>
-                                            </div>
-                                            <div class="team-request">
-                                                <span class="team-badge"><?php echo $row1['staff_type_name'] ?></span>
-                                            </div>
-                                        </div>
-                                        <?php
+                                                            <div class="team-box mb-3">
+                                                                <div class="team-img">
+                                                                    <img src="images/react.png" alt="">
+                                                                    <div class="team-box-content">
+                                                                        <h4><?php echo $team_row['staff_details_first_name'] ?>
+                                                                            <?php echo $team_row['staff_details_last_name'] ?>
+                                                                        </h4>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="team-request">
+                                                                    <span class="team-badge"><?php echo $row1['staff_type_name'] ?></span>
+                                                                </div>
+                                                            </div>
+                                                            <?php
                                                             }
                                                         }
                                                     } else
@@ -538,23 +542,41 @@ include ("connection.php");
                                                     echo "<p>No team members found for this project.</p>";
                                                     }
                                                 ?>
-
-
-                                    </div>
-                                    <?php
+                                                 <?php
                                             }
                                         }
                                     ?>
+
+
+                                            </div>
+                                           
                                 </div>
                             </div>
+
                         </div>
                     </section>
+
                     <section class="lead-project-table">
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="main-table">
                                     <h2 class="table-heading">User's Project List</h2>
-                                    <?php
+                                    
+                                            <div class="lead-table">
+                                                <div class="table-reponsive box">
+                                                    <table id="example" class="table table-striped" style="width:100%">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Project Name</th>
+                                                                <th>Client Name</th>
+                                                                <th>Budget</th>
+                                                                <th>Total Tasks</th>
+                                                                <th>Task Completed </th>
+                                                                <th>Due Date</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        <?php
                                     // Ensure the session is started and the user ID is available
                                     $logged_in_user_id = $_SESSION['staff_login_id'];
 
@@ -584,45 +606,32 @@ include ("connection.php");
                                             $completed_tasks = $row['completed_tasks'];
                                             $completion_percentage = ($total_tasks > 0) ? ($completed_tasks / $total_tasks) * 100 : 0;
                                             ?>
-                                    <div class="lead-table">
-                                        <div class="table-reponsive box">
-                                            <table id="example" class="table table-striped" style="width:100%">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Project Name</th>
-                                                        <th>Client Name</th>
-                                                        <th>Budget</th>
-                                                        <th>Total Tasks</th>
-                                                        <th>Task Completed </th>
-                                                        <th>Due Date</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr>
-                                                        <td>
-                                                            <div class="projects-heading">
-                                                                <h3><?php echo $row['lead_project_name'] ?></h3>
-                                                                <!-- <p>UI/UX Project</p> -->
-                                                            </div>
-                                                        </td>
-                                                        <td><?php echo $row['client_name'] ?></td>
-                                                        <td>
-                                                            <?php echo $row['lead_project_deal_amount'] ?>
-                                                        </td>
-                                                        <td> <?php echo $total_tasks; ?></td>
-                                                        <td> <?php echo $completed_tasks; ?></td>
-                                                        <td><?php echo $row['lead_project_deadline_date'] ?></td>
-                                                    </tr>
-
-
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                    <?php
+                                                            <tr>
+                                                                <td>
+                                                                    <div class="projects-heading">
+                                                                        <h3><?php echo $row['lead_project_name'] ?></h3>
+                                                                        <!-- <p>UI/UX Project</p> -->
+                                                                    </div>
+                                                                </td>
+                                                                <td><?php echo $row['client_name'] ?></td>
+                                                                <td>
+                                                                    <?php echo $row['lead_project_deal_amount'] ?>
+                                                                </td>
+                                                                <td> <?php echo $total_tasks; ?></td>
+                                                                <td> <?php echo $completed_tasks; ?></td>
+                                                                <td><?php echo $row['lead_project_deadline_date'] ?></td>
+                                                            </tr>
+                                                            <?php
                                             }
                                         }
                                     ?>
+
+
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                           
                                 </div>
                             </div>
                         </div>
@@ -662,11 +671,9 @@ include ("connection.php");
                                 $branch_id_secure_url = urlencode($branch_id_secure);
                                 $branch_id_secure_code = base64_encode($branch_id_secure_url);
                                 ?>
-                    <div class="tab-pane fade show" id="ex-with-icons-tabs-<?php echo $row2['branch_id']; ?>"
-                        role="tabpanel" aria-labelledby="ex-with-icons-tab-<?php echo $row2['branch_id']; ?>">
-
-                        <div class="row">
-                            <?php
+                                <div class="tab-pane fade show" id="ex-with-icons-tabs-<?php echo $row2['branch_id']; ?>"
+                                    role="tabpanel" aria-labelledby="ex-with-icons-tab-<?php echo $row2['branch_id']; ?>">
+                                    <?php
                                     $sql3 = "SELECT staff_type_id, staff_type_name FROM staff_type_data_table";
                                     $result3 = $conn->query($sql3);
 
@@ -678,13 +685,12 @@ include ("connection.php");
                                             $staff_type_id_secure_url = urlencode($staff_type_id_secure);
                                             $staff_type_id_secure_code = base64_encode($staff_type_id_secure_url);
                                             ?>
-
-                            <div class="col-md-6 col-lg-6 col-xl-4">
-                                <div class="team-box-role">
-                                    <div class="card">
-                                        <div class="card-body">
-                                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                                <?php
+                                            <div class="col-md-6 col-lg-6 col-xl-4">
+                                                <div class="team-box-role">
+                                                    <div class="card">
+                                                        <div class="card-body">
+                                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                                <?php
                                                                 $sql4 = "SELECT COUNT(team_staff_member_login_id) AS total_users FROM team_data_table WHERE team_staff_branch_id = ? AND team_staff_type_id = ?";
                                                                 $stmt4 = $conn->prepare($sql4);
                                                                 $stmt4->bind_param('ss', $row2['branch_id'], $row3['staff_type_id']);
@@ -692,9 +698,9 @@ include ("connection.php");
                                                                 $result4 = $stmt4->get_result();
                                                                 $row4 = $result4->fetch_assoc();
                                                                 ?>
-                                                <p class="mb-0">Total <?php echo $row4['total_users']; ?> users</p>
-                                                <ul class="list-unstyled d-flex align-items-center avatar-group mb-0">
-                                                    <?php
+                                                                <p class="mb-0">Total <?php echo $row4['total_users']; ?> users</p>
+                                                                <ul class="list-unstyled d-flex align-items-center avatar-group mb-0">
+                                                                    <?php
                                                                     $sql5 = "SELECT staff_details_first_name, staff_details_last_name 
                                                              FROM team_data_table 
                                                              JOIN staff_details_data_table 
@@ -711,54 +717,52 @@ include ("connection.php");
                                                                         while ($row5 = $result5->fetch_assoc())
                                                                             {
                                                                             ?>
-                                                    <li class="avatar pull-up">
-                                                        <img class="rounded-circle" src="images/user-img1.png"
-                                                            alt="Avatar" data-mdb-ripple-init data-mdb-tooltip-init
-                                                            data-mdb-placement="top"
-                                                            title="<?php echo $row5['staff_details_first_name'] . " " . $row5['staff_details_last_name']; ?>">
-                                                    </li>
-                                                    <?php
+                                                                            <li class="avatar pull-up">
+                                                                                <img class="rounded-circle" src="images/user-img1.png" alt="Avatar"
+                                                                                    data-mdb-ripple-init data-mdb-tooltip-init
+                                                                                    data-mdb-placement="top"
+                                                                                    title="<?php echo $row5['staff_details_first_name'] . " " . $row5['staff_details_last_name']; ?>">
+                                                                            </li>
+                                                                            <?php
                                                                             }
                                                                         }
                                                                     ?>
-                                                    <?php
+                                                                    <?php
                                                                     if ($row4['total_users'] > 3)
                                                                         {
                                                                         $total_users = $row4['total_users'] - 3;
                                                                         ?>
-                                                    <li class="avatar">
-                                                        <span class="avatar-initial rounded-circle"
-                                                            data-bs-toggle="tooltip" data-mdb-ripple-init
-                                                            data-mdb-tooltip-init data-mdb-placement="bottom"
-                                                            title="<?php echo $total_users; ?> more">+<?php echo $total_users; ?></span>
-                                                    </li>
-                                                    <?php
+                                                                        <li class="avatar">
+                                                                            <span class="avatar-initial rounded-circle" data-bs-toggle="tooltip"
+                                                                                data-mdb-ripple-init data-mdb-tooltip-init
+                                                                                data-mdb-placement="bottom"
+                                                                                title="<?php echo $total_users; ?> more">+<?php echo $total_users; ?></span>
+                                                                        </li>
+                                                                        <?php
                                                                         }
                                                                     ?>
-                                                </ul>
-                                            </div>
-                                            <div class="d-flex justify-content-between align-items-end">
-                                                <div class="role-heading">
-                                                    <h5 class="mb-1">
-                                                        <?php echo $row3['staff_type_name']; ?>(<?php echo $row2['branch_name']; ?>)
-                                                    </h5>
-                                                    <a href="team_edit.php?staff_type_id=<?php echo $staff_type_id_secure_code; ?>&branch_id=<?php echo $branch_id_secure_code; ?>"
-                                                        class="role-edit-modal"><span>Edit Role</span></a>
+                                                                </ul>
+                                                            </div>
+                                                            <div class="d-flex justify-content-between align-items-end">
+                                                                <div class="role-heading">
+                                                                    <h5 class="mb-1">
+                                                                        <?php echo $row3['staff_type_name']; ?>(<?php echo $row2['branch_name']; ?>)
+                                                                    </h5>
+                                                                    <a href="team_edit.php?staff_type_id=<?php echo $staff_type_id_secure_code; ?>&branch_id=<?php echo $branch_id_secure_code; ?>"
+                                                                        class="role-edit-modal"><span>Edit Role</span></a>
 
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <?php
+                                            <?php
                                             }
                                         }
                                     ?>
-                        </div>
-
-                    </div>
-                    <?php
+                                </div>
+                                <?php
                                 }
                             }
                         }
@@ -797,49 +801,48 @@ include ("connection.php");
                             $completed_tasks = $row['completed_tasks'];
                             $completion_percentage = ($total_tasks > 0) ? ($completed_tasks / $total_tasks) * 100 : 0;
                             ?>
-                    <section class="user-project">
-                        <div class="row">
+                            <section class="user-project">
+                                <div class="row">
 
-                            <div class="col-md-6 col-lg-6 col-xl-6 col-xxl-4">
-                                <div class="users-project-box">
-                                    <div class="users-project-header">
-                                        <div class="user-img-area">
-                                            <div class="avtar">
-                                                <img src="images/react.png" alt="">
-                                            </div>
-                                            <div class="heading-part">
-                                                <h5><a href=""><?php echo $row['lead_project_name'] ?></a></h5>
-                                                <div class="client-info text-body"><span
-                                                        class="fw-medium">Client:</span><span><?php echo $row['client_name'] ?></span>
+                                    <div class="col-md-6 col-lg-6 col-xl-6 col-xxl-4">
+                                        <div class="users-project-box">
+                                            <div class="users-project-header">
+                                                <div class="user-img-area">
+                                                    <div class="avtar">
+                                                        <img src="images/react.png" alt="">
+                                                    </div>
+                                                    <div class="heading-part">
+                                                        <h5><a href=""><?php echo $row['lead_project_name'] ?></a></h5>
+                                                        <div class="client-info text-body"><span
+                                                                class="fw-medium">Client:</span><span><?php echo $row['client_name'] ?></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="dropdown-area ms-auto">
+                                                    <div class="dropdown">
+                                                        <button class="profile-edit-btn" id="dropdownMenuButton"
+                                                            data-mdb-dropdown-init data-mdb-ripple-init aria-expanded="false">
+                                                            <i class="uil uil-ellipsis-v"></i>
+                                                        </button>
+                                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                            <li><a class="dropdown-item" href="#">Edit Profile</a></li>
+                                                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                                                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                                        </ul>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div class="dropdown-area ms-auto">
-                                            <div class="dropdown">
-                                                <button class="profile-edit-btn" id="dropdownMenuButton"
-                                                    data-mdb-dropdown-init data-mdb-ripple-init aria-expanded="false">
-                                                    <i class="uil uil-ellipsis-v"></i>
-                                                </button>
-                                                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                    <li><a class="dropdown-item" href="#">Edit Profile</a></li>
-                                                    <li><a class="dropdown-item" href="#">Another action</a></li>
-                                                    <li><a class="dropdown-item" href="#">Something else here</a>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="users-project-body">
-                                        <p><?php echo $row['lead_project_description'] ?></p>
-                                        <div class="team-lead mb-4">
-                                            <h3>Spending:</h3>
-                                            <h4><?php echo $row['lead_project_deal_amount'] ?> USD</h4>
-                                        </div>
-                                        <div class="team-lead mb-4">
-                                            <h3>Other Team Members:</h3>
-                                            <div class="members-list">
-                                                <ul class="list-unstyled d-flex align-items-center avatar-group mb-0">
-                                                    <?php
+                                            <div class="users-project-body">
+                                                <p><?php echo $row['lead_project_description'] ?></p>
+                                                <div class="team-lead mb-4">
+                                                    <h3>Spending:</h3>
+                                                    <h4><?php echo $row['lead_project_deal_amount'] ?> USD</h4>
+                                                </div>
+                                                <div class="team-lead mb-4">
+                                                    <h3>Other Team Members:</h3>
+                                                    <div class="members-list">
+                                                        <ul class="list-unstyled d-flex align-items-center avatar-group mb-0">
+                                                            <?php
                                                             $sql1 = "SELECT staff_details_first_name, staff_details_last_name, task_name 
                                                      FROM task_assignee_data 
                                                      JOIN staff_details_data_table ON staff_details_data_table.staff_details_login_id = task_assignee_data.task_assignee_id 
@@ -852,43 +855,41 @@ include ("connection.php");
                                                                 while ($row1 = mysqli_fetch_assoc($result1))
                                                                     {
                                                                     ?>
-                                                    <li class="avatar pull-up">
-                                                        <img class="rounded-circle" src="images/user-img1.png"
-                                                            alt="Avatar" data-mdb-ripple-init data-mdb-tooltip-init
-                                                            data-mdb-placement="top"
-                                                            title="<?php echo $row1['staff_details_first_name'] . ' ' . $row1['staff_details_last_name']; ?>">
-                                                    </li>
-                                                    <?php
+                                                                    <li class="avatar pull-up">
+                                                                        <img class="rounded-circle" src="images/user-img1.png"
+                                                                            alt="Avatar" data-mdb-ripple-init data-mdb-tooltip-init
+                                                                            data-mdb-placement="top"
+                                                                            title="<?php echo $row1['staff_details_first_name'] . ' ' . $row1['staff_details_last_name']; ?>">
+                                                                    </li>
+                                                                    <?php
                                                                     }
                                                                 }
                                                             ?>
-                                                </ul>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="btn-area">
+                                                    <li><a class="dropdown-item"
+                                                            href="project-details.php?id=<?php echo $id_secure_code; ?>">View
+                                                            Details</a></li>
+                                                </div>
+                                            </div>
+                                            <div class="users-project-timeline">
+                                                <div class="progress" role="progressbar" aria-label="Basic example"
+                                                    aria-valuenow="<?php echo $completion_percentage; ?>" aria-valuemin="0"
+                                                    aria-valuemax="100">
+                                                    <div class="progress-bar"
+                                                        style="width: <?php echo $completion_percentage; ?>%"></div>
+                                                </div>
+                                                <div class="content-bar">
+                                                    <h5>Task Done: <?php echo $completed_tasks; ?>/<?php echo $total_tasks; ?>
+                                                    </h5>
+                                                    <p><?php echo round($completion_percentage); ?>%</p>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="btn-area">
-                                            <li><a class="dropdown-item"
-                                                    href="project-details.php?id=<?php echo $id_secure_code; ?>">View
-                                                    Details</a></li>
-                                        </div>
                                     </div>
-                                    <div class="users-project-timeline">
-                                        <div class="progress" role="progressbar" aria-label="Basic example"
-                                            aria-valuenow="<?php echo $completion_percentage; ?>" aria-valuemin="0"
-                                            aria-valuemax="100">
-                                            <div class="progress-bar"
-                                                style="width: <?php echo $completion_percentage; ?>%">
-                                            </div>
-                                        </div>
-                                        <div class="content-bar">
-                                            <h5>Task Done:
-                                                <?php echo $completed_tasks; ?>/<?php echo $total_tasks; ?>
-                                            </h5>
-                                            <p><?php echo round($completion_percentage); ?>%</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <?php
+                                    <?php
                             }
                         }
                     ?>
@@ -896,17 +897,8 @@ include ("connection.php");
                     </section>
                 </div>
 
-
             </div>
-        </section>
-
-
-        </div>
-
-
-
-        </div>
-        <!-- Tabs content -->
+            <!-- Tabs content -->
         </section>
 
 
@@ -940,14 +932,14 @@ include ("connection.php");
     <script src="css/main.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
-    </script>
+        </script>
     <!-- MDB -->
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.1.0/mdb.umd.min.js">
     </script>
     <script>
-    $(document).ready(function() {
-        $('#example').DataTable();
-    });
+        $(document).ready(function () {
+            $('#example').DataTable();
+        });
     </script>
 </body>
 

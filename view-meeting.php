@@ -41,42 +41,42 @@ include ("connection.php");
         rel="stylesheet" />
 
     <style>
-    i.uil {
-        cursor: pointer;
-    }
+        i.uil {
+            cursor: pointer;
+        }
 
-    a.download_btn {
-        background-color: blanchedalmond;
-        padding: 1px 4px;
-        font-size: 12px;
-    }
+        a.download_btn {
+            background-color: blanchedalmond;
+            padding: 1px 4px;
+            font-size: 12px;
+        }
 
-    button.tooltip-btn {
-        background-color: #19aeff;
-        border: none;
-        padding: 10px;
-        border-radius: 5px;
-        color: #fff;
-        font-weight: 600;
-        letter-spacing: 0.6px;
-    }
+        button.tooltip-btn {
+            background-color: #19aeff;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+        }
 
-    button.tooltip-btn a {
-        color: #fff;
-    }
+        button.tooltip-btn a {
+            color: #fff;
+        }
 
-    th,
-    td {
-        white-space: nowrap;
-    }
+        th,
+        td {
+            white-space: nowrap;
+        }
 
-    div.dataTables_wrapper {
-        width: 800px;
-        margin: 0 auto;
-    }
+        div.dataTables_wrapper {
+            width: 800px;
+            margin: 0 auto;
+        }
 
-    th input {
-        width: 90%;
+        th input {
+            width: 90%;
     </style>
 
 </head>
@@ -93,25 +93,27 @@ include ("connection.php");
 
     ?>
 
-    <!--==================Header-topbar Import Start=======================-->
-
-    <?php
-
-include ('header-topbar.php');
-
-
-?>
-    <!--==================Header-topbar Import End=======================-->
 
 
 
     <!--==================Sidebar Import End=======================-->
 
+    <!--==================Header-topbar Import Start=======================-->
+
+<?php
+
+include ('header-topbar.php');
+
+
+?>
+<!--==================Header-topbar Import End=======================-->
+
+
 
     <main id="main" class="main">
 
 
-
+       
 
         <div class="pagetitle">
             <h1>View Meeting List</h1>
@@ -142,7 +144,7 @@ include ('header-topbar.php');
                         <div class="lead-table">
                             <div class="table-responsive box">
 
-                                <table id="meeting_view_table_id" class="table table-striped">
+                                <table id="meeting_view_table_id" class="table table-striped" style="width:100%">
                                     <thead>
                                         <tr>
                                             <th>Meeting Title</th>
@@ -164,43 +166,43 @@ include ('header-topbar.php');
 
                                                 ?>
 
-                                        <tr>
-                                            <td><?php echo $row['meeting_title']; ?></td>
-                                            <td><?php echo $row['meeting_type_name']; ?></td>
-                                            <td><?php echo $row['meeting_date']; ?></td>
-                                            <td>
-                                                <div class="action-eye">
+                                                <tr>
+                                                    <td><?php echo $row['meeting_title']; ?></td>
+                                                    <td><?php echo $row['meeting_type_name']; ?></td>
+                                                    <td><?php echo $row['meeting_date']; ?></td>
+                                                    <td>
+                                                        <div class="action-eye">
 
-                                                    <i class="meeting_data_edit_btn uil uil-pen"
-                                                        data-meeting_type_id="<?php echo $row['meeting_type_id']; ?>"
-                                                        data-meeting_with_id="<?php echo $row['meeting_with_id']; ?>"
-                                                        data-meeting_data_edit_id="<?php echo $row['meeting_data_table_id']; ?>"
-                                                        data-bs-toggle='modal'
-                                                        data-bs-target='#meeting_data_edit_modal'></i>
+                                                            <i class="meeting_data_edit_btn uil uil-pen"
+                                                                data-meeting_type_id="<?php echo $row['meeting_type_id']; ?>"
+                                                                data-meeting_with_id="<?php echo $row['meeting_with_id']; ?>"
+                                                                data-meeting_data_edit_id="<?php echo $row['meeting_data_table_id']; ?>"
+                                                                data-bs-toggle='modal'
+                                                                data-bs-target='#meeting_data_edit_modal'></i>
 
-                                                    <i class="meeting_data_view_btn uil uil-eye"
-                                                        data-meeting_data_view_id="<?php echo $row['meeting_data_table_id']; ?>"
-                                                        data-bs-toggle='modal'
-                                                        data-bs-target='#meeting_data_view_modal'></i>
-                                                    <i class="meeting_data_delete_btn uil uil-trash-alt"
-                                                        data-meeting_data_delete_id="<?php echo $row['meeting_data_table_id']; ?>"></i>
+                                                            <i class="meeting_data_view_btn uil uil-eye"
+                                                                data-meeting_data_view_id="<?php echo $row['meeting_data_table_id']; ?>"
+                                                                data-bs-toggle='modal'
+                                                                data-bs-target='#meeting_data_view_modal'></i>
+                                                            <i class="meeting_data_delete_btn uil uil-trash-alt"
+                                                                data-meeting_data_delete_id="<?php echo $row['meeting_data_table_id']; ?>"></i>
 
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <?php
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <?php
 
                                                 }
                                             } else
                                             {
                                             ?>
-                                        <tr>
-                                            <td>No Record Found</td>
-                                            <td>No Record Found</td>
-                                            <td>No Record Found</td>
-                                            <td>No Record Found</td>
-                                        </tr>
-                                        <?php
+                                            <tr>
+                                                <td>No Record Found</td>
+                                                <td>No Record Found</td>
+                                                <td>No Record Found</td>
+                                                <td>No Record Found</td>
+                                            </tr>
+                                            <?php
                                             }
                                         ?>
 
@@ -288,11 +290,11 @@ include ('header-topbar.php');
                                         while ($row = mysqli_fetch_assoc($result))
                                             {
                                             ?>
-                                    <option value="<?php echo $row['staff_details_login_id']; ?>">
-                                        <?php echo $row['staff_details_first_name'] . " " . $row['staff_details_last_name']; ?>
-                                    </option>
+                                            <option value="<?php echo $row['staff_details_login_id']; ?>">
+                                                <?php echo $row['staff_details_first_name'] . " " . $row['staff_details_last_name']; ?>
+                                            </option>
 
-                                    <?php
+                                            <?php
                                             }
                                         }
                                     ?>
@@ -374,8 +376,8 @@ include ('header-topbar.php');
 
     <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
-    </script>
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
     <!-- MDB -->
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.1.0/mdb.umd.min.js">
     </script>
@@ -385,34 +387,34 @@ include ('header-topbar.php');
     <script src="https://cdn.datatables.net/fixedcolumns/5.0.1/js/dataTables.fixedColumns.js"></script>
 
     <script>
-    $(document).ready(function() {
-        // Setup - add a text input to each footer cell
-        $('#meeting_view_table_id tfoot th').each(function(i) {
-            var title = $('#meeting_view_table_id thead th')
-                .eq($(this).index())
-                .text();
-            $(this).html(
-                '<input type="text" placeholder="' + title + '" data-index="' + i + '" />'
-            );
-        });
+        $(document).ready(function () {
+            // Setup - add a text input to each footer cell
+            $('#meeting_view_table_id tfoot th').each(function (i) {
+                var title = $('#meeting_view_table_id thead th')
+                    .eq($(this).index())
+                    .text();
+                $(this).html(
+                    '<input type="text" placeholder="' + title + '" data-index="' + i + '" />'
+                );
+            });
 
-        // DataTable
-        var table = $('#meeting_view_table_id').DataTable({
-            scrollY: '300px',
-            scrollX: true,
-            scrollCollapse: true,
-            paging: false,
-            fixedColumns: true
-        });
+            // DataTable
+            var table = $('#meeting_view_table_id').DataTable({
+                scrollY: '300px',
+                scrollX: true,
+                scrollCollapse: true,
+                paging: false,
+                fixedColumns: true
+            });
 
-        // Filter event handler
-        $(table.table().container()).on('keyup', 'tfoot input', function() {
-            table
-                .column($(this).data('index'))
-                .search(this.value)
-                .draw();
+            // Filter event handler
+            $(table.table().container()).on('keyup', 'tfoot input', function () {
+                table
+                    .column($(this).data('index'))
+                    .search(this.value)
+                    .draw();
+            });
         });
-    });
     </script>
 </body>
 

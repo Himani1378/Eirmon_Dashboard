@@ -52,19 +52,21 @@ include('connection.php');
 
     <!--==================Sidebar Import End=======================-->
 
+     <!--==================Header-topbar Import Start=======================-->
+
+     <?php
+
+include('header-topbar.php');
+
+
+?>
+<!--==================Header-topbar Import End=======================-->
+
 
     <main id="main" class="main">
 
 
-        <!--==================Header-topbar Import Start=======================-->
-
-        <?php
-
-        include('header-topbar.php');
-
-
-        ?>
-        <!--==================Header-topbar Import End=======================-->
+       
 
 
         <div class="pagetitle">
@@ -125,6 +127,7 @@ include('connection.php');
                                 while ($row3 = mysqli_fetch_assoc($result3)) {
 
                                     $staff_type_id_secure = $row3["staff_type_id"];
+                                
                                     $staff_type_id_secure_url = urlencode($staff_type_id_secure);
                                     $staff_type_id_secure_code = base64_encode($staff_type_id_secure_url);
 

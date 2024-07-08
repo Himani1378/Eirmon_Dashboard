@@ -67,10 +67,7 @@ if (isset($_POST['submit']))
 
   <!--==================Sidebar Import End=======================-->
 
-
-  <main id="main" class="main">
-
-
+  
     <!--==================Header-topbar Import Start=======================-->
 
     <?php
@@ -80,6 +77,11 @@ if (isset($_POST['submit']))
 
       ?>
     <!--==================Header-topbar Import End=======================-->
+
+
+  <main id="main" class="main">
+
+
 
     <div class="pagetitle">
       <h1>Add New Contact</h1>
