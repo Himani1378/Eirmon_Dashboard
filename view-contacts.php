@@ -67,19 +67,20 @@ include ("connection.php");
     }
 
     button.contact_details_data_table_id.btn {
-      box-shadow: none;
-    }
+    box-shadow: none;
+    border: none;
+}
 
     button.contact_details_data_table_id.btn:hover {
       box-shadow: none;
     }
 
-    button.contact_details_data_table_id.btn a {
+    /* button.contact_details_data_table_id.btn a {
       color: #19aeff !important;
       font-weight: 500;
       font-size: 20px;
       margin-bottom: 5px;
-    }
+    } */
 
     th,
     td {
@@ -113,21 +114,21 @@ include ("connection.php");
 
   <!--==================Sidebar Import End=======================-->
 
-    <!--==================Header-topbar Import Start=======================-->
+  <!--==================Header-topbar Import Start=======================-->
 
-    <?php
+  <?php
 
-    include ('header-topbar.php')
+  include ('header-topbar.php')
 
 
-      ?>
-    <!--==================Header-topbar Import End=======================-->
+    ?>
+  <!--==================Header-topbar Import End=======================-->
 
 
 
   <main id="main" class="main">
 
-  
+
 
     <div class="pagetitle">
       <h1>View Clients</h1>
@@ -165,8 +166,8 @@ include ("connection.php");
                 {
 
                 ?>
-                <table id="example" class="table table-striped" style="width:100%">
-                  <thead>
+                <table id="example" class="table align-middle mb-0 bg-white">
+                  <thead class="bg-light">
                     <tr>
                       <th> Client Name </th>
                       <th>Phone No.</th>
@@ -189,18 +190,34 @@ include ("connection.php");
                     ?>
                       <tr>
                         <td>
-                          <div class="projects-heading">
-                            <h3><button type="button" class="contact_details_data_table_id btn"
-                                data-contact_details_data_table_id="<?php echo $row['client_id']; ?>" data-mdb-ripple-init
-                                data-mdb-modal-init data-mdb-target="#view_contact_details_modal">
-                                <a> <?php echo $row['client_name']; ?> </a></button></h3>
+                          <div class="d-flex align-items-center">
 
+                            <div class="ms-3">
+                              <p class="fw-bold mb-1"><button type="button" class="contact_details_data_table_id btn"
+                                  data-contact_details_data_table_id="<?php echo $row['client_id']; ?>" data-mdb-ripple-init
+                                  data-mdb-modal-init data-mdb-target="#view_contact_details_modal">
+                                  <a> <?php echo $row['client_name']; ?> </a></button></p>
+
+                            </div>
                           </div>
                         </td>
-                        <td><?php echo $row['client_phone_no']; ?></td>
-                        <td><?php echo $row['client_location']; ?></td>
-                        <td><?php echo $row['client_current_status']; ?></td>
-                        <td><?php echo $row['client_notes']; ?></td>
+                        <td>
+                          <p class="fw-normal mb-1"> <?php echo $row['client_phone_no']; ?></p>
+
+                        </td>
+                        <td>
+                          <p class="fw-normal mb-1"> <?php echo $row['client_location']; ?></p>
+
+                        </td>
+                        <td>
+                          <p class="fw-normal mb-1"> <?php echo $row['client_current_status']; ?></p>
+
+                        </td>
+                        <td>
+                          <p class="fw-normal mb-1"> <?php echo $row['client_notes']; ?></p>
+
+                        </td>
+
                         <td>
                           <div class="action-eye">
                             <a class="" href="edit-contact.php?id=<?php echo $id_secure_code; ?>"><i
@@ -212,6 +229,7 @@ include ("connection.php");
                             <a class="add-project" href="add-new-leads.php?id=<?php echo $id_secure_code; ?>"><i
                                 class="uil uil-user-plus"></i></a>
                           </div>
+
                         </td>
                         <td>
                           <div class="action-eye">
@@ -238,6 +256,7 @@ include ("connection.php");
                       <?php
                     }
                   ?>
+
                   </tbody>
                   <tfoot>
                     <tr>
@@ -264,6 +283,9 @@ include ("connection.php");
       </div>
       </div>
     </section>
+
+
+
 
 
 
@@ -324,9 +346,9 @@ include ("connection.php");
   <script src="css/ajax_function.js"></script>
 
   <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
       // Setup - add a text input to each footer cell
-      $('#example tfoot th').each(function(i) {
+      $('#example tfoot th').each(function (i) {
         var title = $('#example thead th')
           .eq($(this).index())
           .text();
@@ -345,7 +367,7 @@ include ("connection.php");
       });
 
       // Filter event handler
-      $(table.table().container()).on('keyup', 'tfoot input', function() {
+      $(table.table().container()).on('keyup', 'tfoot input', function () {
         table
           .column($(this).data('index'))
           .search(this.value)
