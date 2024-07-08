@@ -1,0 +1,587 @@
+@media only screen and (max-width:767px) and (min-width:360px) {
+
+    .main,
+    .main.active {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .pagetitle {
+        padding: 0px 20px;
+    }
+
+    .sidebar {
+        width: 0;
+        left: -50px;
+    }
+
+    .sidebar.active {
+        width: 100%;
+        left: 0;
+    }
+
+    .sidebar-nav {
+        width: 100%;
+    }
+
+    .close-btn-sidebar {
+        display: block;
+    }
+
+    .sidebar-close {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header .search-bar {
+        display: none;
+    }
+
+    .payment-history-box {
+        flex-direction: column;
+        margin-bottom: 40px;
+    }
+
+    .deposit-payemt {
+        width: 100%;
+        padding-right: 0px;
+        border-right: none;
+        padding-bottom: 30px;
+        border-bottom: 1px solid #9f9f9f;
+        margin-bottom: 30px;
+    }
+
+    .withdraw-payemt {
+        width: 100%;
+        padding-left: 0px;
+    }
+
+    .total-icome-chart-area {
+        margin-bottom: 40px;
+    }
+
+    .report-area {
+        margin-bottom: 40px;
+    }
+
+    .announcement-boxs {
+        height: 280px;
+    }
+
+    .project-content h4 {
+        font-size: 30px;
+    }
+
+    .project-content h2 {
+        font-size: 20px;
+    }
+
+    .lead-box .lead-progress-area .lead-progress-bar {
+        width: 55%;
+    }
+
+    .lead-box .lead-progress-area .lead-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    section.profile-area::before {
+        height: 175px;
+    }
+
+    .profile-inner {
+        align-items: self-start;
+        transform: translateY(10%);
+        flex-direction: column;
+    }
+
+    .profile-details {
+        margin-left: 0;
+    }
+
+    .profile-img-area {
+        margin-bottom: 15px;
+    }
+
+    .nav-tabs li.nav-item .nav-link {
+        padding: 15px 12px;
+    }
+
+    section.tabs-area {
+        padding: 30px 0;
+        overflow: hidden;
+    }
+
+    section.profile-area {
+        padding: 20px;
+        overflow: hidden;
+    }
+
+    section.tabs-area .nav.nav-tabs {
+        justify-content: center;
+    }
+
+
+    .users-project-box {
+        margin-bottom: 40px;
+    }
+
+    .profile-change {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    section.tf_notification_area {
+        padding: 20px;
+    }
+
+    .sidebar.active:hover {
+        width: 100%;
+    }
+
+    .project-box {
+        margin-bottom: 20px;
+    }
+
+
+    .comment-box.second-chat.reply {
+        margin-left: 0;
+    }
+
+    .comment-content .comment-btn-list a {
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    .write-comment {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .write-your-comment {
+        flex-direction: column;
+    }
+
+    .buttons-list {
+        display: block;
+        margin-left: auto;
+    }
+
+    .comment-box.second-chat.reply {
+        margin-left: 0;
+    }
+
+    .project-detail .project-info .info-card {
+        margin-bottom: 20px;
+    }
+
+    .pagetitle .btn-new-invoice {
+        float: left;
+        margin: 20px auto 20px;
+    }
+}
+
+@media only screen and (max-width:990px) and (min-width:768px) {
+
+    .main,
+    .main.active {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .pagetitle {
+        padding: 0px 20px;
+    }
+
+    .sidebar {
+        width: 0;
+        left: -50px;
+    }
+
+    .sidebar.active {
+        width: 100%;
+        left: 0;
+    }
+
+    .sidebar-nav {
+        width: 100%;
+    }
+
+    .close-btn-sidebar {
+        display: block;
+    }
+
+    .sidebar-close {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        margin-bottom: 0;
+    }
+
+    .project-icon img {
+        max-width: 60px;
+    }
+
+    .project-content h4 {
+        font-size: 35px;
+    }
+
+    .project-content h2 {
+        font-size: 16px;
+    }
+
+    .lead-box .lead-progress-area .lead-progress-bar {
+        width: 60%;
+    }
+
+    .lead-box .lead-progress-area .lead-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .payment-history-box {
+        margin-bottom: 40px;
+    }
+
+    .total-icome-chart-area {
+        margin-bottom: 40px;
+    }
+
+    .users-project-box {
+        margin-bottom: 40px;
+    }
+
+    .sidebar.active:hover {
+        width: 100%;
+    }
+
+    section.tf_calendar_area button.main-btn-primary {
+        padding: 6px 10px;
+    }
+
+    .card.invoice-preview-card {
+        margin-bottom: 40px;
+    }
+
+    .report-box {
+        margin-bottom: 23px;
+        padding: 13px;
+    }
+
+    .announcements-area {
+        margin-bottom: 40px;
+    }
+
+    .project-detail .project-info .info-card {
+        flex-direction: column;
+    }
+
+    .project-detail .project-info .info-card .icon {
+        margin: 0 auto 20px;
+    }
+
+    .project-detail .project-info .info-card .content {
+        margin-left: 0;
+        text-align: center;
+    }
+
+
+
+
+
+
+
+
+
+
+}
+
+@media only screen and (max-width:1099px) and (min-width:991px) {
+
+
+    .announcements-area {
+        margin-bottom: 40px;
+    }
+
+    .project-box {
+        flex-direction: column;
+    }
+
+    .project-content h4 {
+        font-size: 35px;
+        text-align: center;
+    }
+
+    .project-content h2 {
+        font-size: 18px;
+    }
+
+    .project-icon {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+
+    .lead-box .lead-progress-area .lead-progress-bar {
+        width: 60%;
+    }
+
+    .payment-history-box {
+        margin-bottom: 40px;
+    }
+
+
+    .report-content h3 {
+        font-size: 20px;
+    }
+
+    .total-icome-chart-area {
+        margin-bottom: 40px;
+    }
+
+    .avatar-group li.avatar.pull-up img {
+        max-width: 50px;
+    }
+
+    section.tf_calendar_area button.main-btn-primary {
+        padding: 5px 8px;
+    }
+
+    .card.invoice-preview-card {
+        margin-bottom: 40px;
+    }
+
+    .users-project-box {
+        margin-bottom: 40px;
+    }
+
+    .main {
+        padding: 0px 20px;
+    }
+
+    .project-detail .project-info .info-card {
+        flex-direction: column;
+    }
+
+    .project-detail .project-info .info-card .icon {
+        margin: 0 auto 20px;
+    }
+
+    .project-detail .project-info .info-card .content {
+        margin-left: 0;
+        text-align: center;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+@media only screen and (max-width:1199px) and (min-width:1100px) {
+
+    .project-box {
+        flex-direction: column;
+    }
+
+
+    .project-icon {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+
+    .project-content h4 {
+        font-size: 35px;
+        text-align: center;
+    }
+
+    .project-content h2 {
+        font-size: 18px;
+    }
+
+    .announcements-area {
+        margin-bottom: 40px;
+    }
+
+    .total-icome-chart-area {
+        margin-bottom: 40px;
+    }
+
+    .report-content h3 {
+        font-size: 20px;
+    }
+
+    .project-detail .project-info .info-card {
+        flex-direction: column;
+    }
+
+    .project-detail .project-info .info-card .icon {
+        margin: 0 auto 20px;
+    }
+
+    .project-detail .project-info .info-card .content {
+        margin-left: 0;
+        text-align: center;
+    }
+
+
+}
+
+
+
+
+
+
+
+
+
+
+@media only screen and (max-width:1400px) and (min-width:1200px) {
+
+    .project-content h2 {
+        font-size: 14px;
+    }
+
+    .project-content h4 {
+        font-size: 30px;
+    }
+
+ 
+
+    .total-icome-chart-area {
+        margin-bottom: 40px;
+    }
+
+    .users-project-box {
+        margin-bottom: 40px;
+    }
+
+    .project-detail .project-info .info-card {
+        flex-direction: column;
+    }
+
+    .project-detail .project-info .info-card .icon {
+        margin: 0 auto 20px;
+    }
+
+    .project-detail .project-info .info-card .content {
+        margin-left: 0;
+        text-align: center;
+    }
+
+    section.leads-area {
+        margin-bottom: 10px;
+    }
+
+    .project-icon img {
+        max-width: 60px;
+    }
+
+    select.form-select {
+        margin-bottom: 0px;
+    }
+
+    .report-content h3 {
+        font-size: 20px;
+    }
+
+    .report-content p {
+        font-size: 18px;
+    }
+
+    .lead-box .lead-progress-area .lead-progress-bar {
+        width: 70%;
+    }
+
+    .leads-generate {
+        height: 282px;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+@media only screen and (max-width:1500px) and (min-width:1401px) {
+
+    .report-content h3 {
+        font-size: 16px;
+    }
+
+    .report-content p {
+        font-size: 17px;
+    }
+
+    .project-content h2 {
+        font-size: 18px;
+    }
+
+    .project-detail .project-info .info-card {
+        flex-direction: column;
+    }
+
+    .project-detail .project-info .info-card .icon {
+        margin: 0 auto 20px;
+    }
+
+    .project-detail .project-info .info-card .content {
+        margin-left: 0;
+        text-align: center;
+    }
+
+    section.transaction-payment-area {
+        margin-bottom: 20px;
+    }
+
+}
+
+@media only screen and (max-width:1920px) and (min-width:1501px) {
+
+    section.transaction-payment-area {
+        margin-bottom: 20px;
+    }
+
+}

@@ -1,0 +1,16 @@
+.sidebar{
+  display: none;
+}
+
+#page-area{
+  display: none;
+}
+
+  
+  #form-area {
+      display: block !important;
+      width: 100% !important;
+  }
+
+
+
