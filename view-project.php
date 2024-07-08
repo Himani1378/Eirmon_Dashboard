@@ -65,6 +65,20 @@ if (isset($_GET["user_id"]) && isset($_GET['value']))
     th input {
         width: 90%;
     }
+
+    section.lead-project-table .main-table .btn-class {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    section.lead-project-table .main-table .btn-class h2 {
+        margin-bottom: 0;
+    }
+
+    .dt-search {
+        display: none;
+    }
     </style>
 
 </head>
@@ -76,13 +90,13 @@ if (isset($_GET["user_id"]) && isset($_GET['value']))
     ?>
     <!--==================Sidebar Import End=======================-->
 
-     <!--==================Header-topbar Import Start=======================-->
-     <?php
+    <!--==================Header-topbar Import Start=======================-->
+    <?php
     include ('header-topbar.php')
       ?>
-        <!--==================Header-topbar Import End=======================-->
+    <!--==================Header-topbar Import End=======================-->
     <main id="main" class="main">
-       
+
         <div class="pagetitle">
             <h1>View Project</h1>
             <nav>
@@ -99,17 +113,24 @@ if (isset($_GET["user_id"]) && isset($_GET['value']))
             <div class="row">
                 <div class="col-md-12">
                     <div class="main-table">
-                        <h2 id="active_project_list_heading" class="table-heading">Project List</h2>
-                        <h2 id="disable_project_list_heading" class="table-heading" style="display: none;">Disable
-                            Project List</h2>
+                        <div class="btn-class">
+                            <h2 id="active_project_list_heading" class="table-heading">Project List</h2>
+                            <!-- <h2 id="disable_project_list_heading" class="table-heading" style="display: none;">Disable
+                                Project List</h2> -->
+                            <button type="button" id="project_archive_btn_id" class="archive btn">
+                                <i class="uil uil-archive"></i>
+                            </button>
+                        </div>
 
-                        <button type="button" id="project_archive_btn_id" class="archive btn">
-                            <i class="uil uil-archive"></i>
-                        </button>
 
                         <div class="lead-table">
                             <div class="table-responsive box">
-                                <table id="example" class="table table-striped" style="width:100%">
+
+
+
+
+
+                                <table id="example" class="table align-middle mb-0 bg-white">
                                     <thead class="bg-light">
                                         <tr>
                                             <th>Project Title </th>
@@ -122,7 +143,6 @@ if (isset($_GET["user_id"]) && isset($_GET['value']))
                                             <th>Action</th>
                                         </tr>
                                     </thead>
-
                                     <tbody id="active_project_table_id">
                                         <?php
                     $sql = "SELECT lead_project_table_id,lead_project_logo,lead_project_name,client_name,lead_status,lead_project_deal_amount,lead_project_deadline_date,lead_project_status_id FROM lead_project_data_table JOIN client_data_table ON lead_project_data_table.lead_project_client_name_id = client_data_table.client_id JOIN lead_status_data_table ON lead_status_data_table.lead_status_id = lead_project_data_table.lead_project_lead_status_id WHERE lead_status_data_table.lead_status_id = 3 AND lead_project_data_table.lead_project_status = 1 ";
@@ -148,7 +168,9 @@ if (isset($_GET["user_id"]) && isset($_GET['value']))
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td><?php echo $row['client_name'] ?></td>
+                                            <td>
+                                                <p class="text-muted mb-0"><?php echo $row['client_name'] ?></p>
+                                            </td>
                                             <td>
                                                 <ul class="list-unstyled d-flex align-items-center avatar-group mb-0">
 
@@ -187,12 +209,17 @@ if (isset($_GET["user_id"]) && isset($_GET['value']))
 
                                                 </ul>
                                             </td>
-                                            <td><?php echo $row['lead_status'] ?></td>
+                                            <td>
+                                                <p class="text-muted mb-0"><?php echo $row['lead_status'] ?></p>
+                                            </td>
                                             <td>
                                                 <p class="fw-normal mb-1"><?php echo $row['lead_project_deal_amount'] ?>
                                                 </p>
                                             </td>
-                                            <td><?php echo $row['lead_project_deadline_date'] ?></td>
+                                            <td>
+                                                <p class="text-muted mb-0">
+                                                    <?php echo $row['lead_project_deadline_date'] ?></p>
+                                            </td>
                                             <td>
                                                 <select name="lead_project_status_id" id=""
                                                     onchange="status_update(this.options[this.selectedIndex].value,<?php echo $row['lead_project_table_id']; ?>)">
@@ -273,6 +300,7 @@ if (isset($_GET["user_id"]) && isset($_GET['value']))
                         }
                       }
                     ?>
+
                                     </tbody>
 
                                     <tbody id="disable_project_table_id" style="display: none;">
@@ -397,9 +425,8 @@ if (isset($_GET["user_id"]) && isset($_GET['value']))
                                             <th>Action</th>
                                         </tr>
                                     </tfoot>
-
-
                                 </table>
+
                             </div>
                         </div>
                     </div>
